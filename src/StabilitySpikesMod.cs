@@ -1,0 +1,196 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+using Vintagestory.API.Util;
+
+namespace StabilitySpikes
+{
+    public enum SpikeTier { Beacon = 0, Spike = 1, Empowered = 2 }
+
+    public class StabilitySpikesMod : ModSystem
+    {
+        public const string ConfigFile = "stabilityspikes.json";
+        const int ChunkSize = 32;
+
+        public SpikeConfig Config { get; private set; } = new SpikeConfig();
+
+        ICoreAPI api;
+        ICoreServerAPI sapi;
+
+        readonly object regLock = new object();
+        readonly Dictionary<BlockPos, SpikeTier> beacons = new Dictionary<BlockPos, SpikeTier>();
+        // Immutable snapshots, swapped on change, so the stability hook can read them from any thread.
+        Vec3d[] beaconCenters = Array.Empty<Vec3d>();
+        Dictionary<long, SpikeTier> protectedChunks = new Dictionary<long, SpikeTier>();
+
+        public override void Start(ICoreAPI api)
+        {
+            this.api = api;
+            api.RegisterBlockEntityClass("StabilityBeacon", typeof(BlockEntityStabilityBeacon));
+
+            try
+            {
+                Config = api.LoadModConfig<SpikeConfig>(ConfigFile) ?? new SpikeConfig();
+                if (api.Side == EnumAppSide.Server) api.StoreModConfig(Config, ConfigFile);
+            }
+            catch (Exception e)
+            {
+                api.Logger.Warning("[stabilityspikes] Could not read config, using defaults: {0}", e.Message);
+                Config = new SpikeConfig();
+            }
+        }
+
+        public override void AssetsFinalize(ICoreAPI api)
+        {
+            HookEvent("Vintagestory.GameContent.SystemTemporalStability", "OnGetTemporalStability", nameof(OnGetTemporalStability));
+        }
+
+        public override void StartServerSide(ICoreServerAPI sapi)
+        {
+            this.sapi = sapi;
+            sapi.Event.RegisterGameTickListener(OnServerTick1s, 1000);
+            sapi.Event.OnTrySpawnEntity += OnTrySpawnEntity;
+            sapi.Event.OnEntitySpawn += OnEntitySpawn;
+            HookEvent("Vintagestory.GameContent.ModSystemRifts", "OnTrySpawnRift", nameof(OnTrySpawnRift));
+        }
+
+        // --- Registry --------------------------------------------------------
+
+        public void AddBeacon(BlockPos pos, SpikeTier tier)
+        {
+            lock (regLock) { beacons[pos.Copy()] = tier; Rebuild(); }
+        }
+
+        public void RemoveBeacon(BlockPos pos)
+        {
+            lock (regLock) { if (beacons.Remove(pos)) Rebuild(); }
+        }
+
+        void Rebuild()
+        {
+            var centers = new List<Vec3d>();
+            var chunks = new Dictionary<long, SpikeTier>();
+            foreach (var kv in beacons)
+            {
+                var p = kv.Key;
+                centers.Add(new Vec3d(p.X + 0.5, p.Y + 0.5, p.Z + 0.5));
+                if (kv.Value == SpikeTier.Beacon) continue;
+                long key = ChunkKey(p.X, p.Z);
+                if (!chunks.TryGetValue(key, out var cur) || kv.Value > cur) chunks[key] = kv.Value;
+            }
+            beaconCenters = centers.ToArray();
+            protectedChunks = chunks;
+        }
+
+        static long ChunkKey(double x, double z)
+        {
+            long cx = (long)Math.Floor(x / ChunkSize), cz = (long)Math.Floor(z / ChunkSize);
+            return (cx << 32) ^ (cz & 0xffffffffL);
+        }
+
+        bool IsNearBeacon(double x, double y, double z)
+        {
+            var arr = beaconCenters;
+            double r2 = Config.BeaconRadius * Config.BeaconRadius;
+            for (int i = 0; i < arr.Length; i++)
+            {
+                double dx = arr[i].X - x, dy = arr[i].Y - y, dz = arr[i].Z - z;
+                if (dx * dx + dy * dy + dz * dz <= r2) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Highest spike tier that protects this position, or Beacon if none.</summary>
+        SpikeTier ProtectionAt(double x, double y, double z)
+        {
+            var chunks = protectedChunks;
+            if (chunks.Count == 0) return SpikeTier.Beacon;
+            if (!chunks.TryGetValue(ChunkKey(x, z), out var tier)) return SpikeTier.Beacon;
+            if (tier == SpikeTier.Empowered && y > Config.EmpoweredMinY) return SpikeTier.Empowered;
+            if (y > Config.SpikeMinY) return SpikeTier.Spike; // an empowered spike also covers everything a plain one does
+            return SpikeTier.Beacon;
+        }
+
+        // --- Hooks -----------------------------------------------------------
+
+        void HookEvent(string systemName, string eventName, string handlerName)
+        {
+            try
+            {
+                ModSystem sys = api.ModLoader.GetModSystem(systemName);
+                EventInfo ev = sys?.GetType().GetEvent(eventName);
+                MethodInfo handler = typeof(StabilitySpikesMod).GetMethod(handlerName, BindingFlags.Instance | BindingFlags.NonPublic);
+                if (ev == null || handler == null)
+                {
+                    api.Logger.Warning("[stabilityspikes] {0}.{1} not found, that feature is off.", systemName, eventName);
+                    return;
+                }
+                ev.AddEventHandler(sys, Delegate.CreateDelegate(ev.EventHandlerType, this, handler));
+            }
+            catch (Exception e)
+            {
+                api.Logger.Warning("[stabilityspikes] Could not hook {0}.{1}: {2}", systemName, eventName, e.Message);
+            }
+        }
+
+        // Empowered spike: no stability loss in its chunk.
+        float OnGetTemporalStability(float stability, double x, double y, double z)
+        {
+            if (stability >= 1f) return stability;
+            return ProtectionAt(x, y, z) == SpikeTier.Empowered ? 1f : stability;
+        }
+
+        // Both spikes: no rifts in their chunk.
+        void OnTrySpawnRift(BlockPos pos, ref EnumHandling handling)
+        {
+            if (ProtectionAt(pos.X, pos.Y, pos.Z) != SpikeTier.Beacon) handling = EnumHandling.PreventDefault;
+        }
+
+        bool IsBlocked(AssetLocation code, double x, double y, double z)
+        {
+            if (code == null) return false;
+            var prot = ProtectionAt(x, y, z);
+            if (prot == SpikeTier.Beacon) return false;
+            if (prot == SpikeTier.Empowered && WildcardUtil.Match(Config.EmpoweredBlockedEntities, code.Path)) return true;
+            return WildcardUtil.Match(Config.SpikeBlockedEntities, code.Path);
+        }
+
+        bool OnTrySpawnEntity(IBlockAccessor ba, ref EntityProperties properties, Vec3d pos, long herdId)
+        {
+            return !IsBlocked(properties?.Code, pos.X, pos.Y, pos.Z);
+        }
+
+        // Temporal storms spawn drifters directly, skipping OnTrySpawnEntity. Remove those right away.
+        void OnEntitySpawn(Entity entity)
+        {
+            if (entity is EntityPlayer || entity is EntityItem) return;
+            var p = entity.Pos;
+            if (!IsBlocked(entity.Code, p.X, p.Y, p.Z)) return;
+            sapi.Event.EnqueueMainThreadTask(() =>
+            {
+                if (entity.Alive) entity.Die(EnumDespawnReason.Removed);
+            }, "stabilityspikes-despawn");
+        }
+
+        // All three blocks: players nearby regain stability.
+        void OnServerTick1s(float dt)
+        {
+            if (Config.PlayerRecoveryPerSecond <= 0 || beaconCenters.Length == 0) return;
+            if (!sapi.World.Config.GetBool("temporalStability", true)) return;
+
+            foreach (IServerPlayer plr in sapi.World.AllOnlinePlayers)
+            {
+                var ent = plr.Entity;
+                if (ent == null || plr.ConnectionState != EnumClientState.Playing) continue;
+                if (!IsNearBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z)) continue;
+                double cur = ent.WatchedAttributes.GetDouble("temporalStability", 1);
+                if (cur >= 1) continue;
+                ent.WatchedAttributes.SetDouble("temporalStability", Math.Min(1, cur + Config.PlayerRecoveryPerSecond * dt));
+            }
+        }
+    }
+}

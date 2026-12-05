@@ -1,0 +1,20 @@
+namespace StabilitySpikes
+{
+    public class SpikeConfig
+    {
+        /// <summary>Radius (blocks) around a Stable Beacon, Stability Spike or Empowered Spike in which players regain stability.</summary>
+        public float BeaconRadius = 6f;
+        /// <summary>Player temporal stability restored per second inside that radius (0.01 = 1% per second).</summary>
+        public float PlayerRecoveryPerSecond = 0.01f;
+
+        /// <summary>Stability Spike: protects its chunk above this Y level.</summary>
+        public int SpikeMinY = 60;
+        /// <summary>Stability Spike: entity codes it stops spawning in its chunk (wildcards allowed).</summary>
+        public string[] SpikeBlockedEntities = new[] { "drifter-*" };
+
+        /// <summary>Empowered Spike: protects its chunk above this Y level.</summary>
+        public int EmpoweredMinY = 0;
+        /// <summary>Empowered Spike: entity codes it stops spawning in its chunk. Use "*" to stop every creature.</summary>
+        public string[] EmpoweredBlockedEntities = new[] { "drifter-*", "bowtorn-*", "shiver-*" };
+    }
+}

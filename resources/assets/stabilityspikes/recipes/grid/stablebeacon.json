@@ -1,0 +1,42 @@
+[
+  {
+    "ingredientPattern": "B,C",
+    "width": 1,
+    "height": 2,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:glowingbrick"
+      },
+      "C": {
+        "type": "block",
+        "code": "game:chiseledblock"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:stablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "B,C",
+    "width": 1,
+    "height": 2,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:glowingbrick"
+      },
+      "C": {
+        "type": "block",
+        "code": "game:microblock"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:stablebeacon",
+      "stacksize": 1
+    }
+  }
+]

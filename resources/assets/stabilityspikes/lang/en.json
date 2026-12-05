@@ -1,0 +1,19 @@
+{
+  "item-temporaltallow": "Temporal Tallow",
+  "itemdesc-temporaltallow": "Ten portions of animal fat packed around a temporal gear (you keep the gear). Seal it in a barrel for 48 hours.",
+  "item-luminescentgrease": "Luminescent Grease",
+  "itemdesc-luminescentgrease": "Faintly glowing green grease. Mix with salt or borax to make a glowing bar.",
+  "item-glowingbar": "Glowing Bar",
+  "itemdesc-glowingbar": "Cook it in a firepit for about 2 in-game hours to harden it into a glowing brick.",
+  "item-glowingbrick": "Glowing Brick",
+  "itemdesc-glowingbrick": "Combine with any chiseled block to make a Stable Beacon.",
+  "block-stablebeacon": "Stable Beacon",
+  "blockdesc-stablebeacon": "A small temporal green lamp. Standing near it slowly restores your temporal stability.",
+  "block-stabilityspike-basic": "Stability Spike",
+  "blockdesc-stabilityspike-basic": "Stops rifts and drifter spawns above Y 60 in its chunk, and restores the stability of anyone nearby.",
+  "block-stabilityspike-empowered": "Empowered Stability Spike",
+  "blockdesc-stabilityspike-empowered": "Stops rifts, temporal creature spawns and stability loss above Y 0 in its chunk.",
+  "info-beacon": "Restores temporal stability within {0} blocks.",
+  "info-spike": "Protects this chunk from rifts and drifters above Y {0}.",
+  "info-empowered": "Protects this chunk from rifts, temporal creatures and stability loss above Y {0}."
+}

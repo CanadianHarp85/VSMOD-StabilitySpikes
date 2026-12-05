@@ -1,0 +1,277 @@
+{
+  "code": "stabilityspike",
+  "class": "Block",
+  "entityClass": "StabilityBeacon",
+  "drawtype": "json",
+  "renderpass": "OpaqueNoCull",
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "emitSideAo": {
+    "all": false
+  },
+  "faceCullMode": "NeverCull",
+  "replaceable": 100,
+  "blockmaterial": "Metal",
+  "requiredMiningTier": 1,
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil",
+    "walk": "game:walk/stone"
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "decorative": [
+      "*"
+    ]
+  },
+  "variantgroups": [
+    {
+      "code": "tier",
+      "states": [
+        "basic",
+        "empowered"
+      ]
+    }
+  ],
+  "attributesByType": {
+    "*-basic": {
+      "spikeTier": 1
+    },
+    "*-empowered": {
+      "spikeTier": 2
+    }
+  },
+  "shape": {
+    "base": "stabilityspikes:block/stabilityspike"
+  },
+  "texturesByType": {
+    "*-basic": {
+      "pole": {
+        "base": "stabilityspikes:block/pole"
+      },
+      "joint": {
+        "base": "stabilityspikes:block/joint"
+      },
+      "crystal": {
+        "base": "stabilityspikes:block/crystal"
+      }
+    },
+    "*-empowered": {
+      "pole": {
+        "base": "stabilityspikes:block/pole"
+      },
+      "joint": {
+        "base": "stabilityspikes:block/joint-gold"
+      },
+      "crystal": {
+        "base": "stabilityspikes:block/crystal-quartz"
+      }
+    }
+  },
+  "lightHsvByType": {
+    "*-basic": [
+      29,
+      3,
+      15
+    ],
+    "*-empowered": [
+      29,
+      2,
+      18
+    ]
+  },
+  "resistance": 3.5,
+  "collisionbox": {
+    "x1": 0.4,
+    "y1": 0,
+    "z1": 0.4,
+    "x2": 0.6,
+    "y2": 1.5,
+    "z2": 0.6
+  },
+  "selectionbox": {
+    "x1": 0.35,
+    "y1": 0,
+    "z1": 0.35,
+    "x2": 0.65,
+    "y2": 1.75,
+    "z2": 0.65
+  },
+  "particlePropertiesByType": {
+    "*-basic": [
+      {
+        "hsvaColor": [
+          {
+            "avg": 115,
+            "var": 8
+          },
+          {
+            "avg": 170,
+            "var": 40
+          },
+          {
+            "avg": 255,
+            "var": 0
+          },
+          {
+            "avg": 220,
+            "var": 30
+          }
+        ],
+        "opacityEvolve": {
+          "transform": "quadratic",
+          "factor": -12
+        },
+        "gravityEffect": {
+          "avg": -0.01,
+          "var": 0
+        },
+        "posOffset": [
+          {
+            "avg": 0,
+            "var": 0.08
+          },
+          {
+            "avg": -0.12,
+            "var": 0.06
+          },
+          {
+            "avg": 0,
+            "var": 0.08
+          }
+        ],
+        "velocity": [
+          {
+            "avg": 0,
+            "var": 0.04
+          },
+          {
+            "avg": 0.06,
+            "var": 0.03
+          },
+          {
+            "avg": 0,
+            "var": 0.04
+          }
+        ],
+        "quantity": {
+          "avg": 0.04
+        },
+        "size": {
+          "avg": 0.12,
+          "var": 0.05
+        },
+        "sizeEvolve": {
+          "transform": "linear",
+          "factor": -0.1
+        },
+        "lifeLength": {
+          "avg": 1.4,
+          "var": 0.4
+        },
+        "particleModel": "Quad",
+        "vertexFlags": 255,
+        "terrainCollision": false
+      }
+    ],
+    "*-empowered": [
+      {
+        "hsvaColor": [
+          {
+            "avg": 115,
+            "var": 8
+          },
+          {
+            "avg": 170,
+            "var": 40
+          },
+          {
+            "avg": 255,
+            "var": 0
+          },
+          {
+            "avg": 220,
+            "var": 30
+          }
+        ],
+        "opacityEvolve": {
+          "transform": "quadratic",
+          "factor": -12
+        },
+        "gravityEffect": {
+          "avg": -0.01,
+          "var": 0
+        },
+        "posOffset": [
+          {
+            "avg": 0,
+            "var": 0.08
+          },
+          {
+            "avg": -0.12,
+            "var": 0.06
+          },
+          {
+            "avg": 0,
+            "var": 0.08
+          }
+        ],
+        "velocity": [
+          {
+            "avg": 0,
+            "var": 0.04
+          },
+          {
+            "avg": 0.06,
+            "var": 0.03
+          },
+          {
+            "avg": 0,
+            "var": 0.04
+          }
+        ],
+        "quantity": {
+          "avg": 0.08
+        },
+        "size": {
+          "avg": 0.12,
+          "var": 0.05
+        },
+        "sizeEvolve": {
+          "transform": "linear",
+          "factor": -0.1
+        },
+        "lifeLength": {
+          "avg": 1.4,
+          "var": 0.4
+        },
+        "particleModel": "Quad",
+        "vertexFlags": 255,
+        "terrainCollision": false
+      }
+    ]
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": -22.6,
+      "y": -45,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.85,
+      "z": 0.5
+    },
+    "scale": 1.25
+  },
+  "maxStackSize": 8,
+  "materialDensity": 2000
+}

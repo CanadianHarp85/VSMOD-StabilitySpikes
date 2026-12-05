@@ -1,0 +1,16 @@
+{
+  "code": "luminescentgrease",
+  "sealHours": 48,
+  "ingredients": [
+    {
+      "type": "item",
+      "code": "stabilityspikes:temporaltallow",
+      "quantity": 1
+    }
+  ],
+  "output": {
+    "type": "item",
+    "code": "stabilityspikes:luminescentgrease",
+    "stackSize": 1
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "code": "glowingbar",
+  "shape": {
+    "base": "game:item/ingot"
+  },
+  "textures": {
+    "metal": {
+      "base": "stabilityspikes:item/glowingbar"
+    }
+  },
+  "lightHsv": [
+    29,
+    3,
+    8
+  ],
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ]
+  },
+  "maxstacksize": 16,
+  "materialDensity": 1500,
+  "combustibleProps": {
+    "meltingPoint": 300,
+    "meltingDuration": 240,
+    "smeltedRatio": 1,
+    "smeltingType": "smelt",
+    "smeltedStack": {
+      "type": "item",
+      "code": "stabilityspikes:glowingbrick",
+      "stacksize": 1
+    },
+    "requiresContainer": false
+  },
+  "guiTransform": {
+    "translation": {
+      "x": 2,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 149,
+      "y": -36,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.1,
+      "z": 0.5
+    },
+    "scale": 3.5
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.77,
+      "y": -0.15,
+      "z": -0.64
+    },
+    "rotation": {
+      "x": 0,
+      "y": -71,
+      "z": 18
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.1,
+      "z": 0.5
+    },
+    "scale": 0.75
+  },
+  "groundTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 4.8
+  }
+}

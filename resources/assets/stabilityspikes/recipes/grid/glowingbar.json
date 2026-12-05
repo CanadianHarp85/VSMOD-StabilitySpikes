@@ -1,0 +1,44 @@
+[
+  {
+    "ingredientPattern": "LS",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "L": {
+        "type": "item",
+        "code": "stabilityspikes:luminescentgrease"
+      },
+      "S": {
+        "type": "item",
+        "code": "game:salt"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "stabilityspikes:glowingbar",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "LS",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "L": {
+        "type": "item",
+        "code": "stabilityspikes:luminescentgrease"
+      },
+      "S": {
+        "type": "item",
+        "code": "game:powder-borax"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "stabilityspikes:glowingbar",
+      "stacksize": 1
+    }
+  }
+]

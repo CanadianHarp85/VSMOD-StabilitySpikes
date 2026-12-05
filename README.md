@@ -1,0 +1,40 @@
+# Stability Spikes Mod
+
+A Vintage Story 1.22.x mod. Brew luminescent grease, fire glowing bricks, and build
+Stable Beacons and Stability Spikes to hold back temporal instability.
+
+![preview](preview.png)
+
+## Crafting chain
+
+1. **Temporal Tallow** (grid, shapeless): 10 animal fat + 1 temporal gear. The gear is returned.
+2. **Luminescent Grease** (barrel): seal 1 Temporal Tallow for 48 in-game hours.
+3. **Glowing Bar** (grid, shapeless): Luminescent Grease + salt *or* borax powder.
+4. **Glowing Brick** (firepit): cook a Glowing Bar for about 2 in-game hours.
+5. **Stable Beacon** (grid): Glowing Brick above any chiseled block.
+6. **Stability Spike** (grid): Stable Beacon on top, meteoric iron ingot in the middle with a temporal gear on each side, another meteoric iron ingot below.
+7. **Empowered Stability Spike** (grid): clear quartz above a Stability Spike, rough peridot on each side, 2 gold ingots in the slot below.
+
+## Effects
+
+| Block | Effect |
+|---|---|
+| Stable Beacon | Players within 6 blocks regain 1% temporal stability per second. |
+| Stability Spike | Beacon effect, plus no rifts and no drifter spawns above Y 60 in its chunk. |
+| Empowered Spike | Beacon effect, plus no rifts, no temporal creature spawns (drifters, bowtorns, shivers) and no stability loss above Y 0 in its chunk. |
+
+All numbers can be changed in `VintagestoryData/ModConfig/stabilityspikes.json`.
+
+## Building
+
+Requires the .NET 10 SDK and a Vintage Story 1.22 install.
+
+```powershell
+./build.ps1
+```
+
+The game path defaults to `%APPDATA%\Vintagestory`. Set the `VINTAGE_STORY` environment variable
+or pass `-p:VintageStoryPath=...` to `dotnet build` if yours is elsewhere. The packaged mod is
+written to `dist/`.
+
+`tools/generate_assets.py` regenerates the block shapes and textures (needs Pillow).
