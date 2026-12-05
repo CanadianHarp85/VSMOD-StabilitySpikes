@@ -25,6 +25,10 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 
 All numbers can be changed in `VintagestoryData/ModConfig/stabilityspikes.json`.
 
+## Creative tab
+
+Everything in this mod shows up in the **AlmostMods** creative tab (tab code `almostmods`). Other mods can join the same tab by adding `"almostmods": ["*"]` to their `creativeinventory` and `"game:tabname-almostmods": "AlmostMods"` to their lang file.
+
 ## Building
 
 Requires the .NET 10 SDK and a Vintage Story 1.22 install.

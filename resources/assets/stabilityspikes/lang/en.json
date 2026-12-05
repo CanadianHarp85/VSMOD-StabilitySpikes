@@ -15,5 +15,7 @@
   "blockdesc-stabilityspike-empowered": "Stops rifts, temporal creature spawns and stability loss above Y 0 in its chunk.",
   "info-beacon": "Restores temporal stability within {0} blocks.",
   "info-spike": "Protects this chunk from rifts and drifters above Y {0}.",
-  "info-empowered": "Protects this chunk from rifts, temporal creatures and stability loss above Y {0}."
+  "info-empowered": "Protects this chunk from rifts, temporal creatures and stability loss above Y {0}.",
+  "game:tabname-almostmods": "AlmostMods",
+  "tabname-almostmods": "AlmostMods"
 }

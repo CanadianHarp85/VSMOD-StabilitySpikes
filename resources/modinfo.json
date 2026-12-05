@@ -4,7 +4,7 @@
   "name": "Stability Spikes Mod",
   "authors": ["Gecko"],
   "description": "Brew luminescent grease, fire glowing bricks and build Stable Beacons and Stability Spikes. Beacons restore your temporal stability; spikes stop rifts and drifters in their chunk, and empowered spikes stop stability loss too.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,
