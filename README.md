@@ -54,6 +54,10 @@ If a chunk has both a stability spike and an instability spike, the stability sp
 
 Everything in this mod shows up in the **AlmostMods** creative tab (tab code `almostmods`). Other mods can join the same tab by adding `"almostmods": ["*"]` to their `creativeinventory` and `"game:tabname-almostmods": "AlmostMods"` to their lang file.
 
+## Downloads
+
+Every version's mod zip is in [`releases/`](releases/), and each version has a matching `vX.Y.Z` tag.
+
 ## Building
 
 Requires the .NET 10 SDK and a Vintage Story 1.22 install.
