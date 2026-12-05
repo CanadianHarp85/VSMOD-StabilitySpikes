@@ -11,11 +11,12 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 2. **Luminescent Grease** (barrel): seal 1 Temporal Tallow for 48 in-game hours.
 3. **Glowing Bar** (grid, shapeless): Luminescent Grease + salt *or* borax powder.
 4. **Glowing Brick** (firepit): cook a Glowing Bar for about 2 in-game hours.
-5. **Stable Beacon** (grid, shapeless): Glowing Brick + any raw stone block (`rock-*`) + a chisel (the chisel loses 1 durability).
+5. **Stable Beacon** (grid, shapeless): Glowing Brick + any full stone block (raw rock, cobblestone, polished rock, stone bricks and their cracked, mossy and lichen variants, drystone) + a chisel (the chisel loses 1 durability).
 6. **Stability Spike** (grid): Stable Beacon on top, meteoric iron ingot in the middle with a temporal gear on each side, another meteoric iron ingot below.
 7. **Empowered Stability Spike** (grid): clear quartz above a Stability Spike, rough peridot (olivine) on each side, 2 gold ingots in the slot below.
 
 8. **Stability Lantern** (grid, shapeless): Stable Beacon + small molybdochalkos lantern.
+9. **Glowing Bricks** (grid): 8 Glowing Bricks around 1 mortar makes 4 blocks. Decorative, glows green and can be chiseled.
 
 ## Effects
 
