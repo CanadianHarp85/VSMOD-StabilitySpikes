@@ -13,7 +13,7 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 4. **Glowing Brick** (firepit): cook a Glowing Bar for about 2 in-game hours.
 5. **Stable Beacon** (grid): Glowing Brick above any chiseled block.
 6. **Stability Spike** (grid): Stable Beacon on top, meteoric iron ingot in the middle with a temporal gear on each side, another meteoric iron ingot below.
-7. **Empowered Stability Spike** (grid): clear quartz above a Stability Spike, rough peridot on each side, 2 gold ingots in the slot below.
+7. **Empowered Stability Spike** (grid): clear quartz above a Stability Spike, rough peridot (olivine) on each side, 2 gold ingots in the slot below.
 
 ## Effects
 
