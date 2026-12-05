@@ -9,6 +9,7 @@ namespace StabilitySpikes
     {
         StabilitySpikesMod modSys;
         public SpikeTier Tier;
+        bool showsOverlay;
 
         public override void Initialize(ICoreAPI api)
         {
@@ -16,17 +17,21 @@ namespace StabilitySpikes
             Tier = (SpikeTier)(Block?.Attributes?["spikeTier"].AsInt(0) ?? 0);
             modSys = api.ModLoader.GetModSystem<StabilitySpikesMod>();
             modSys?.AddBeacon(Pos, Tier);
+            showsOverlay = Block?.Attributes?["stabilityOverlay"].AsBool(false) ?? false;
+            if (showsOverlay) modSys?.LanternOverlay?.AddLantern(Pos);
         }
 
         public override void OnBlockRemoved()
         {
             modSys?.RemoveBeacon(Pos);
+            if (showsOverlay) modSys?.LanternOverlay?.RemoveLantern(Pos);
             base.OnBlockRemoved();
         }
 
         public override void OnBlockUnloaded()
         {
             modSys?.RemoveBeacon(Pos);
+            if (showsOverlay) modSys?.LanternOverlay?.RemoveLantern(Pos);
             base.OnBlockUnloaded();
         }
 

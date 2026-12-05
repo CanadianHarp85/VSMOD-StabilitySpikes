@@ -6,7 +6,7 @@
   "item-glowingbar": "Glowing Bar",
   "itemdesc-glowingbar": "Cook it in a firepit for about 2 in-game hours to harden it into a glowing brick.",
   "item-glowingbrick": "Glowing Brick",
-  "itemdesc-glowingbrick": "Combine with any chiseled block to make a Stable Beacon.",
+  "itemdesc-glowingbrick": "Shape it with a chisel and any stone block into a Stable Beacon.",
   "block-stablebeacon": "Stable Beacon",
   "blockdesc-stablebeacon": "A small temporal green lamp. Standing near it slowly restores your temporal stability.",
   "block-stabilityspike-basic": "Stability Spike",
@@ -17,5 +17,7 @@
   "info-spike": "Protects this chunk from rifts and drifters above Y {0}.",
   "info-empowered": "Protects this chunk from rifts, temporal creatures and stability loss above Y {0}.",
   "game:tabname-almostmods": "AlmostMods",
-  "tabname-almostmods": "AlmostMods"
+  "tabname-almostmods": "AlmostMods",
+  "block-stabilitylantern": "Stability Lantern",
+  "blockdesc-stabilitylantern": "Hold it (either hand) or place it to see temporal stability nearby: stable ground glows faintly green, unstable ground faintly red, with the edges of unstable areas marked brighter. When placed it also works as a Stable Beacon."
 }

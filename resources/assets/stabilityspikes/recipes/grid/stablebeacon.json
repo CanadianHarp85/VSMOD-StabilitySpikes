@@ -1,36 +1,25 @@
 [
   {
-    "ingredientPattern": "B,C",
-    "width": 1,
-    "height": 2,
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
     "ingredients": {
       "B": {
         "type": "item",
         "code": "stabilityspikes:glowingbrick"
       },
-      "C": {
+      "R": {
         "type": "block",
-        "code": "game:chiseledblock"
-      }
-    },
-    "output": {
-      "type": "block",
-      "code": "stabilityspikes:stablebeacon",
-      "stacksize": 1
-    }
-  },
-  {
-    "ingredientPattern": "B,C",
-    "width": 1,
-    "height": 2,
-    "ingredients": {
-      "B": {
-        "type": "item",
-        "code": "stabilityspikes:glowingbrick"
+        "code": "game:rock-*"
       },
       "C": {
-        "type": "block",
-        "code": "game:microblock"
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
       }
     },
     "output": {

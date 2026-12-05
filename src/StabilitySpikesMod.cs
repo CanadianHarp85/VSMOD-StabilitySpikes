@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
@@ -20,6 +21,7 @@ namespace StabilitySpikes
 
         ICoreAPI api;
         ICoreServerAPI sapi;
+        public StabilityLanternOverlay LanternOverlay { get; private set; }
 
         readonly object regLock = new object();
         readonly Dictionary<BlockPos, SpikeTier> beacons = new Dictionary<BlockPos, SpikeTier>();
@@ -47,6 +49,11 @@ namespace StabilitySpikes
         public override void AssetsFinalize(ICoreAPI api)
         {
             HookEvent("Vintagestory.GameContent.SystemTemporalStability", "OnGetTemporalStability", nameof(OnGetTemporalStability));
+        }
+
+        public override void StartClientSide(ICoreClientAPI capi)
+        {
+            LanternOverlay = new StabilityLanternOverlay(capi, this);
         }
 
         public override void StartServerSide(ICoreServerAPI sapi)

@@ -16,5 +16,14 @@ namespace StabilitySpikes
         public int EmpoweredMinY = 0;
         /// <summary>Empowered Spike: entity codes it stops spawning in its chunk. Use "*" to stop every creature.</summary>
         public string[] EmpoweredBlockedEntities = new[] { "drifter-*", "bowtorn-*", "shiver-*" };
+
+        /// <summary>Stability Lantern: radius (blocks) of the stability overlay. Client side.</summary>
+        public int LanternOverlayRadius = 12;
+        /// <summary>Stability Lantern: a placed lantern shows its overlay while you are within this many blocks of it. Client side.</summary>
+        public float PlacedLanternViewRange = 16f;
+        /// <summary>Overlay opacity (0-255) for stable ground, unstable ground and the edges of unstable areas.</summary>
+        public int OverlayStableAlpha = 30;
+        public int OverlayUnstableAlpha = 35;
+        public int OverlayEdgeAlpha = 110;
     }
 }
