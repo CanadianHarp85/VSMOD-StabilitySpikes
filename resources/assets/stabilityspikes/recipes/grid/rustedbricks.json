@@ -1,0 +1,22 @@
+[
+  {
+    "ingredientPattern": "BBB,BCB,BBB",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "C": {
+        "type": "item",
+        "code": "game:mortar"
+      },
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:rustedbricks",
+      "quantity": 4
+    }
+  }
+]

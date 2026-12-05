@@ -1,0 +1,379 @@
+[
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:rock-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:crackedrock-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:cobblestone-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:rockpolished-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:polishedrockold-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:stonebricks-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:crackedstonebricks-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:agedstonebricks-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:mossystonebricks-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:lichenstonebricks-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:mossyrockpolished-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:lichenrockpolished-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "BRC",
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "stabilityspikes:rustedbrick"
+      },
+      "R": {
+        "type": "block",
+        "code": "game:drystone-*"
+      },
+      "C": {
+        "type": "item",
+        "tags": [
+          "tool-chisel"
+        ],
+        "isTool": true,
+        "toolDurabilityCost": 1
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:unstablebeacon",
+      "stacksize": 1
+    }
+  }
+]

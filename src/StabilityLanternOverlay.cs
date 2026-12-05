@@ -50,7 +50,7 @@ namespace StabilitySpikes
         static bool IsLantern(ItemSlot slot)
         {
             var coll = slot?.Itemstack?.Collectible;
-            return coll != null && coll.Code.Domain == "stabilityspikes" && coll.Code.Path == LanternCode;
+            return coll != null && coll.Code.Domain == "stabilityspikes" && (coll.Code.Path == LanternCode || coll.Code.Path == "instabilitylantern");
         }
 
         BlockPos FindCenter()

@@ -1,0 +1,80 @@
+{
+  "code": "rustedbrick",
+  "shape": {
+    "base": "game:item/brick"
+  },
+  "textures": {
+    "material": {
+      "base": "stabilityspikes:item/rustedbrick"
+    }
+  },
+  "lightHsv": [
+    3,
+    5,
+    10
+  ],
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "almostmods": [
+      "*"
+    ]
+  },
+  "maxstacksize": 16,
+  "materialDensity": 1800,
+  "guiTransform": {
+    "translation": {
+      "x": 2,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 164,
+      "y": -37,
+      "z": 1
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.2,
+      "z": 0.5
+    },
+    "scale": 2.78
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": -17,
+      "y": 8,
+      "z": -19
+    },
+    "origin": {
+      "x": 0.14,
+      "y": 0.04,
+      "z": 0.18
+    },
+    "scale": 0.46
+  },
+  "groundTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 3
+  }
+}

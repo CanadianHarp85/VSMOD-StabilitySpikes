@@ -1,0 +1,129 @@
+{
+  "code": "instabilitylantern",
+  "class": "Block",
+  "entityClass": "StabilityBeacon",
+  "attributes": {
+    "spikeTier": 0,
+    "stabilityOverlay": true,
+    "unstable": true
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "almostmods": [
+      "*"
+    ]
+  },
+  "shape": {
+    "base": "game:block/metal/lantern/small/ground"
+  },
+  "textures": {
+    "material": {
+      "base": "game:block/metal/lantern/molybdochalkos"
+    },
+    "lining": {
+      "base": "game:block/metal/lantern/molybdochalkos"
+    },
+    "material-diamond": {
+      "base": "game:block/metal/lantern/grid/molybdochalkos"
+    },
+    "material-grid": {
+      "base": "game:block/metal/lantern/grid/molybdochalkos"
+    },
+    "glass": {
+      "base": "game:block/glass/quartz"
+    },
+    "candle": {
+      "base": "stabilityspikes:block/rustcrystal"
+    }
+  },
+  "drawtype": "json",
+  "renderpass": "OpaqueNoCull",
+  "faceCullMode": "NeverCull",
+  "blockmaterial": "Metal",
+  "lightAbsorption": 0,
+  "lightHsv": [
+    3,
+    5,
+    16
+  ],
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "emitSideAo": {
+    "all": false
+  },
+  "replaceable": 500,
+  "resistance": 1,
+  "heldRightTpIdleAnimation": "holdinglanternrighthand",
+  "heldLeftTpIdleAnimation": "holdinglanternlefthand",
+  "collisionbox": {
+    "x1": 0.3125,
+    "y1": 0,
+    "z1": 0.3125,
+    "x2": 0.6875,
+    "y2": 0.75,
+    "z2": 0.6875
+  },
+  "selectionbox": {
+    "x1": 0.3125,
+    "y1": 0,
+    "z1": 0.3125,
+    "x2": 0.6875,
+    "y2": 0.75,
+    "z2": 0.6875
+  },
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil"
+  },
+  "guiTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0.3,
+      "z": 0.5
+    },
+    "scale": 1.5
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.6199,
+      "y": -0.84,
+      "z": -0.93
+    },
+    "rotation": {
+      "x": 0,
+      "y": 7,
+      "z": -90
+    },
+    "scale": 0.55
+  },
+  "tpOffHandTransform": {
+    "translation": {
+      "x": -0.6899,
+      "y": -0.89,
+      "z": -0.93
+    },
+    "rotation": {
+      "x": 0,
+      "y": -8,
+      "z": -96
+    },
+    "scale": 0.55
+  },
+  "groundTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 3.5
+  },
+  "maxStackSize": 4,
+  "materialDensity": 1500
+}

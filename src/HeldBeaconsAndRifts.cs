@@ -19,7 +19,7 @@ namespace StabilitySpikes
         readonly Dictionary<int, long> riftTimers = new Dictionary<int, long>();
         ModSystem riftSys;
         FieldInfo riftsByIdField;
-        FieldInfo riftPosField, riftDieField, riftIdField;
+        FieldInfo riftPosField, riftDieField, riftIdField, riftSizeField;
         bool riftReflectionFailed;
 
         public HeldBeaconsAndRifts(ICoreServerAPI sapi, StabilitySpikesMod mod)
@@ -30,10 +30,13 @@ namespace StabilitySpikes
             sapi.Event.RegisterGameTickListener(OnTick1s, 1000);
         }
 
-        static bool IsBeacon(ItemSlot slot)
+        static bool IsBeacon(ItemSlot slot) => Is(slot, "stablebeacon", "stabilitylantern");
+        static bool IsUnstableBeacon(ItemSlot slot) => Is(slot, "unstablebeacon", "instabilitylantern");
+
+        static bool Is(ItemSlot slot, string a, string b)
         {
             var c = slot?.Itemstack?.Collectible;
-            return c != null && c.Code.Domain == "stabilityspikes" && (c.Code.Path == "stablebeacon" || c.Code.Path == "stabilitylantern");
+            return c != null && c.Code.Domain == "stabilityspikes" && (c.Code.Path == a || c.Code.Path == b);
         }
 
         void OnTick250ms(float dt)
@@ -47,19 +50,23 @@ namespace StabilitySpikes
                 if (ent == null || plr.ConnectionState != EnumClientState.Playing) continue;
 
                 double cur = ent.WatchedAttributes.GetDouble("temporalStability", 1);
-                bool right = IsBeacon(plr.InventoryManager.ActiveHotbarSlot);
-                bool left = IsBeacon(ent.LeftHandItemSlot);
+                var rslot = plr.InventoryManager.ActiveHotbarSlot;
+                var lslot = ent.LeftHandItemSlot;
+                bool right = IsBeacon(rslot), left = IsBeacon(lslot);
+                bool uright = IsUnstableBeacon(rslot), uleft = IsUnstableBeacon(lslot);
+                bool stableHeld = right || left, unstableHeld = uright || uleft;
                 double updated = cur;
 
-                if ((right || left) && lastStability.TryGetValue(plr.PlayerUID, out double prev) && cur < prev)
+                if (stableHeld != unstableHeld && lastStability.TryGetValue(plr.PlayerUID, out double prev) && cur < prev)
                 {
-                    // Give back part of whatever was lost since the last check.
-                    updated = Math.Min(prev, cur + (prev - cur) * GameMath.Clamp(cfg.HeldBeaconLossReduction, 0, 1));
+                    double lost = prev - cur;
+                    // Stable beacon: give back part of what was lost. Unstable beacon: lose that much again.
+                    updated = stableHeld
+                        ? Math.Min(prev, cur + lost * GameMath.Clamp(cfg.HeldBeaconLossReduction, 0, 1))
+                        : Math.Max(0, cur - lost * Math.Max(0, cfg.HeldUnstableBeaconLossIncrease));
                 }
-                if (right && left && updated < cfg.BothHandsMinStability)
-                {
-                    updated = cfg.BothHandsMinStability;
-                }
+                if (right && left && updated < cfg.BothHandsMinStability) updated = cfg.BothHandsMinStability;
+                if (uright && uleft && updated > cfg.BothHandsUnstableMaxStability) updated = cfg.BothHandsUnstableMaxStability;
                 if (updated != cur) ent.WatchedAttributes.SetDouble("temporalStability", updated);
                 lastStability[plr.PlayerUID] = updated;
             }
@@ -75,6 +82,7 @@ namespace StabilitySpikes
             riftPosField = riftType?.GetField("Position");
             riftDieField = riftType?.GetField("DieAtTotalHours");
             riftIdField = riftType?.GetField("RiftId");
+            riftSizeField = riftType?.GetField("Size");
             if (riftsByIdField == null || riftPosField == null || riftDieField == null || riftIdField == null)
             {
                 riftReflectionFailed = true;
@@ -126,6 +134,40 @@ namespace StabilitySpikes
             var stale = new List<int>();
             foreach (var id in riftTimers.Keys) if (!seen.Contains(id)) stale.Add(id);
             foreach (var id in stale) riftTimers.Remove(id);
+        }
+
+        /// <summary>Move a newly spawned rift next to the nearest unstable beacon in range (if any).</summary>
+        public void AttractRift(object rift)
+        {
+            try
+            {
+                var cfg = mod.Config;
+                var centers = mod.UnstableCenters;
+                if (rift == null || centers.Length == 0 || cfg.RiftAttractRange <= 0 || !ResolveRifts()) return;
+                var pos = riftPosField.GetValue(rift) as Vec3d;
+                if (pos == null) return;
+
+                Vec3d best = null;
+                double bestD = cfg.RiftAttractRange * cfg.RiftAttractRange;
+                foreach (var c in centers)
+                {
+                    double d = c.HorizontalSquareDistanceTo(pos.X, pos.Z);
+                    if (d <= bestD) { bestD = d; best = c; }
+                }
+                if (best == null) return;
+
+                var rand = sapi.World.Rand;
+                double angle = rand.NextDouble() * GameMath.TWOPI;
+                double dist = 3 + rand.NextDouble() * 4;
+                var bp = new BlockPos((int)Math.Floor(best.X + Math.Cos(angle) * dist), 0, (int)Math.Floor(best.Z + Math.Sin(angle) * dist), 0);
+                bp.Y = sapi.World.BlockAccessor.GetTerrainMapheightAt(bp);
+                float size = riftSizeField != null ? (float)riftSizeField.GetValue(rift) : 3f;
+                riftPosField.SetValue(rift, new Vec3d(bp.X + 0.5, bp.Y + size / 2f + 1, bp.Z + 0.5));
+            }
+            catch (Exception e)
+            {
+                sapi.Logger.Warning("[stabilityspikes] Could not move rift: {0}", e.Message);
+            }
         }
     }
 }

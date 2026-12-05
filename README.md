@@ -5,6 +5,8 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 
 ![preview](preview.png)
 
+![instability preview](preview-instability.png)
+
 ## Crafting chain
 
 1. **Temporal Tallow** (grid, shapeless): 10 animal fat + 1 temporal gear. The gear is returned.
@@ -29,6 +31,24 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 | Empowered Spike | Beacon effect, plus no rifts, no temporal creature spawns (drifters, bowtorns, shivers) and no stability loss above Y 0 in its chunk. |
 
 All numbers can be changed in `VintagestoryData/ModConfig/stabilityspikes.json`.
+
+## The instability set
+
+Everything above has a rust-coloured opposite with a reddish-brown glow, made the same way but starting from
+**10 rot + a rusty gear** (gear returned) and using a rusty gear wherever the stable set uses a temporal gear:
+
+Fermented Tallow → Rancid Grease → Rusted Bar → Rusted Brick → **Unstable Beacon** → **Instability Spike** →
+**Empowered Instability Spike**, plus the **Instability Lantern** and decorative **Rusted Bricks**.
+
+| Block | Effect |
+|---|---|
+| Unstable Beacon (placed) | Players within 6 blocks lose 1% stability per second. A rift that spawns within 64 blocks is moved next to it instead (no extra rifts). |
+| Held Unstable Beacon | Either hand: stability loss is doubled. Both hands: your stability can't rise above 50%. |
+| Instability Spike | Ground stability in its chunk is capped at 50% above Y 60. |
+| Empowered Instability Spike | Ground stability in its chunk is capped at 20% above Y 0. |
+| Instability Lantern | Same stability overlay as the Stability Lantern; drains like an Unstable Beacon when placed. |
+
+If a chunk has both a stability spike and an instability spike, the stability spike wins.
 
 ## Creative tab
 

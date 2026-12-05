@@ -1,0 +1,26 @@
+[
+  {
+    "ingredientPattern": "SL",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "S": {
+        "type": "block",
+        "code": "stabilityspikes:unstablebeacon"
+      },
+      "L": {
+        "type": "block",
+        "code": "game:lantern-small-up",
+        "attributes": {
+          "material": "molybdochalkos"
+        }
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:instabilitylantern",
+      "stacksize": 1
+    }
+  }
+]

@@ -7,6 +7,15 @@ namespace StabilitySpikes
         /// <summary>Player temporal stability restored per second inside that radius (0.01 = 1% per second).</summary>
         public float PlayerRecoveryPerSecond = 0.01f;
 
+        /// <summary>Player temporal stability lost per second near an Unstable Beacon, Instability Spike or Instability Lantern.</summary>
+        public float PlayerDrainPerSecond = 0.01f;
+        /// <summary>Instability Spike: ground stability in its chunk (above SpikeMinY) is capped at this. Below 1 drains players.</summary>
+        public float InstabilitySpikeStability = 0.5f;
+        /// <summary>Empowered Instability Spike: ground stability in its chunk (above EmpoweredMinY) is capped at this.</summary>
+        public float EmpoweredInstabilitySpikeStability = 0.2f;
+        /// <summary>Rifts that spawn within this many blocks of a placed Unstable Beacon (or spike/lantern) are moved next to it instead.</summary>
+        public float RiftAttractRange = 64f;
+
         /// <summary>Stability Spike: protects its chunk above this Y level.</summary>
         public int SpikeMinY = 60;
         /// <summary>Stability Spike: entity codes it stops spawning in its chunk (wildcards allowed).</summary>
@@ -21,6 +30,10 @@ namespace StabilitySpikes
         public float HeldBeaconLossReduction = 0.5f;
         /// <summary>With a Stable Beacon (or Stability Lantern) in both hands, your stability never drops below this.</summary>
         public float BothHandsMinStability = 0.5f;
+        /// <summary>Extra stability loss while holding an Unstable Beacon (or Instability Lantern). 1 = loss is doubled.</summary>
+        public float HeldUnstableBeaconLossIncrease = 1f;
+        /// <summary>With an Unstable Beacon (or Instability Lantern) in both hands, your stability never rises above this.</summary>
+        public float BothHandsUnstableMaxStability = 0.5f;
         /// <summary>A placed beacon, spike or lantern breaks any rift within this many blocks...</summary>
         public float RiftBreakRadius = 6f;
         /// <summary>...after the rift has been in range for this many seconds.</summary>

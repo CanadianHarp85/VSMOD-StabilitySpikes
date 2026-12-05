@@ -1,0 +1,55 @@
+[
+  {
+    "ingredientPattern": "_B_,GIG,_I_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "B": {
+        "type": "block",
+        "code": "stabilityspikes:unstablebeacon"
+      },
+      "G": {
+        "type": "item",
+        "code": "game:gear-rusty"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:ingot-meteoriciron"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:instabilityspike-basic",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "_Q_,PSP,_A_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "Q": {
+        "type": "item",
+        "code": "game:clearquartz"
+      },
+      "P": {
+        "type": "item",
+        "code": "game:gem-olivine_peridot-rough"
+      },
+      "S": {
+        "type": "block",
+        "code": "stabilityspikes:instabilityspike-basic"
+      },
+      "A": {
+        "type": "item",
+        "code": "game:ingot-gold",
+        "quantity": 2
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "stabilityspikes:instabilityspike-empowered",
+      "stacksize": 1
+    }
+  }
+]

@@ -22,13 +22,19 @@ namespace StabilitySpikes
         ICoreAPI api;
         ICoreServerAPI sapi;
         public StabilityLanternOverlay LanternOverlay { get; private set; }
+        HeldBeaconsAndRifts riftHelper;
 
         readonly object regLock = new object();
-        readonly Dictionary<BlockPos, SpikeTier> beacons = new Dictionary<BlockPos, SpikeTier>();
+        readonly Dictionary<BlockPos, (SpikeTier tier, bool unstable)> beacons = new Dictionary<BlockPos, (SpikeTier, bool)>();
         // Immutable snapshots, swapped on change, so the stability hook can read them from any thread.
         Vec3d[] beaconCenters = Array.Empty<Vec3d>();
+        Vec3d[] unstableCenters = Array.Empty<Vec3d>();
+        /// <summary>Centres of placed stable beacons, spikes and lanterns.</summary>
         public Vec3d[] BeaconCenters => beaconCenters;
+        /// <summary>Centres of placed unstable beacons, instability spikes and lanterns.</summary>
+        public Vec3d[] UnstableCenters => unstableCenters;
         Dictionary<long, SpikeTier> protectedChunks = new Dictionary<long, SpikeTier>();
+        Dictionary<long, SpikeTier> destabilizedChunks = new Dictionary<long, SpikeTier>();
 
         public override void Start(ICoreAPI api)
         {
@@ -64,14 +70,15 @@ namespace StabilitySpikes
             sapi.Event.OnTrySpawnEntity += OnTrySpawnEntity;
             sapi.Event.OnEntitySpawn += OnEntitySpawn;
             HookEvent("Vintagestory.GameContent.ModSystemRifts", "OnTrySpawnRift", nameof(OnTrySpawnRift));
-            new HeldBeaconsAndRifts(sapi, this);
+            riftHelper = new HeldBeaconsAndRifts(sapi, this);
+            HookEvent("Vintagestory.GameContent.ModSystemRifts", "OnRiftSpawned", nameof(OnRiftSpawned));
         }
 
         // --- Registry --------------------------------------------------------
 
-        public void AddBeacon(BlockPos pos, SpikeTier tier)
+        public void AddBeacon(BlockPos pos, SpikeTier tier, bool unstable)
         {
-            lock (regLock) { beacons[pos.Copy()] = tier; Rebuild(); }
+            lock (regLock) { beacons[pos.Copy()] = (tier, unstable); Rebuild(); }
         }
 
         public void RemoveBeacon(BlockPos pos)
@@ -82,17 +89,23 @@ namespace StabilitySpikes
         void Rebuild()
         {
             var centers = new List<Vec3d>();
+            var ucenters = new List<Vec3d>();
             var chunks = new Dictionary<long, SpikeTier>();
+            var uchunks = new Dictionary<long, SpikeTier>();
             foreach (var kv in beacons)
             {
                 var p = kv.Key;
-                centers.Add(new Vec3d(p.X + 0.5, p.Y + 0.5, p.Z + 0.5));
-                if (kv.Value == SpikeTier.Beacon) continue;
+                var (tier, unstable) = kv.Value;
+                (unstable ? ucenters : centers).Add(new Vec3d(p.X + 0.5, p.Y + 0.5, p.Z + 0.5));
+                if (tier == SpikeTier.Beacon) continue;
+                var target = unstable ? uchunks : chunks;
                 long key = ChunkKey(p.X, p.Z);
-                if (!chunks.TryGetValue(key, out var cur) || kv.Value > cur) chunks[key] = kv.Value;
+                if (!target.TryGetValue(key, out var cur) || tier > cur) target[key] = tier;
             }
             beaconCenters = centers.ToArray();
+            unstableCenters = ucenters.ToArray();
             protectedChunks = chunks;
+            destabilizedChunks = uchunks;
         }
 
         static long ChunkKey(double x, double z)
@@ -101,9 +114,11 @@ namespace StabilitySpikes
             return (cx << 32) ^ (cz & 0xffffffffL);
         }
 
-        bool IsNearBeacon(double x, double y, double z)
+        bool IsNearBeacon(double x, double y, double z) => IsNear(beaconCenters, x, y, z);
+        bool IsNearUnstableBeacon(double x, double y, double z) => IsNear(unstableCenters, x, y, z);
+
+        bool IsNear(Vec3d[] arr, double x, double y, double z)
         {
-            var arr = beaconCenters;
             double r2 = Config.BeaconRadius * Config.BeaconRadius;
             for (int i = 0; i < arr.Length; i++)
             {
@@ -114,9 +129,12 @@ namespace StabilitySpikes
         }
 
         /// <summary>Highest spike tier that protects this position, or Beacon if none.</summary>
-        SpikeTier ProtectionAt(double x, double y, double z)
+        SpikeTier ProtectionAt(double x, double y, double z) => TierAt(protectedChunks, x, y, z);
+        /// <summary>Highest instability spike tier affecting this position, or Beacon if none.</summary>
+        SpikeTier InstabilityAt(double x, double y, double z) => TierAt(destabilizedChunks, x, y, z);
+
+        SpikeTier TierAt(Dictionary<long, SpikeTier> chunks, double x, double y, double z)
         {
-            var chunks = protectedChunks;
             if (chunks.Count == 0) return SpikeTier.Beacon;
             if (!chunks.TryGetValue(ChunkKey(x, z), out var tier)) return SpikeTier.Beacon;
             if (tier == SpikeTier.Empowered && y > Config.EmpoweredMinY) return SpikeTier.Empowered;
@@ -149,8 +167,14 @@ namespace StabilitySpikes
         // Both spikes: no stability loss in their chunk (above their Y limit).
         float OnGetTemporalStability(float stability, double x, double y, double z)
         {
-            if (stability >= 1f) return stability;
-            return ProtectionAt(x, y, z) != SpikeTier.Beacon ? 1f : stability;
+            // A stability spike wins over an instability spike in the same chunk.
+            if (ProtectionAt(x, y, z) != SpikeTier.Beacon) return Math.Max(stability, 1f);
+            switch (InstabilityAt(x, y, z))
+            {
+                case SpikeTier.Empowered: return Math.Min(stability, Config.EmpoweredInstabilitySpikeStability);
+                case SpikeTier.Spike: return Math.Min(stability, Config.InstabilitySpikeStability);
+            }
+            return stability;
         }
 
         // Both spikes: no rifts in their chunk.
@@ -158,6 +182,9 @@ namespace StabilitySpikes
         {
             if (ProtectionAt(pos.X, pos.Y, pos.Z) != SpikeTier.Beacon) handling = EnumHandling.PreventDefault;
         }
+
+        // Unstable beacons: a newly spawned rift near one is moved next to it.
+        void OnRiftSpawned(object rift) => riftHelper?.AttractRift(rift);
 
         bool IsBlocked(AssetLocation code, double x, double y, double z)
         {
@@ -188,17 +215,20 @@ namespace StabilitySpikes
         // All three blocks: players nearby regain stability.
         void OnServerTick1s(float dt)
         {
-            if (Config.PlayerRecoveryPerSecond <= 0 || beaconCenters.Length == 0) return;
+            if (beaconCenters.Length == 0 && unstableCenters.Length == 0) return;
             if (!sapi.World.Config.GetBool("temporalStability", true)) return;
 
             foreach (IServerPlayer plr in sapi.World.AllOnlinePlayers)
             {
                 var ent = plr.Entity;
                 if (ent == null || plr.ConnectionState != EnumClientState.Playing) continue;
-                if (!IsNearBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z)) continue;
+                double change = 0;
+                if (IsNearBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z)) change += Config.PlayerRecoveryPerSecond * dt;
+                if (IsNearUnstableBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z)) change -= Config.PlayerDrainPerSecond * dt;
+                if (change == 0) continue;
                 double cur = ent.WatchedAttributes.GetDouble("temporalStability", 1);
-                if (cur >= 1) continue;
-                ent.WatchedAttributes.SetDouble("temporalStability", Math.Min(1, cur + Config.PlayerRecoveryPerSecond * dt));
+                double next = GameMath.Clamp(cur + change, 0, 1);
+                if (next != cur) ent.WatchedAttributes.SetDouble("temporalStability", next);
             }
         }
     }

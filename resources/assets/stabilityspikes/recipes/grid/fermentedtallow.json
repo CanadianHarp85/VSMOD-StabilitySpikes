@@ -1,0 +1,25 @@
+[
+  {
+    "ingredientPattern": "FG",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": {
+      "F": {
+        "type": "item",
+        "code": "game:rot",
+        "quantity": 10
+      },
+      "G": {
+        "type": "item",
+        "code": "game:gear-rusty",
+        "consume": false
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "stabilityspikes:fermentedtallow",
+      "stacksize": 1
+    }
+  }
+]

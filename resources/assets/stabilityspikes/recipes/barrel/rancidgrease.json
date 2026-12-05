@@ -1,0 +1,16 @@
+{
+  "code": "rancidgrease",
+  "sealHours": 48,
+  "ingredients": [
+    {
+      "type": "item",
+      "code": "stabilityspikes:fermentedtallow",
+      "quantity": 1
+    }
+  ],
+  "output": {
+    "type": "item",
+    "code": "stabilityspikes:rancidgrease",
+    "stackSize": 1
+  }
+}
