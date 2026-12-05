@@ -144,11 +144,11 @@ namespace StabilitySpikes
             }
         }
 
-        // Empowered spike: no stability loss in its chunk.
+        // Both spikes: no stability loss in their chunk (above their Y limit).
         float OnGetTemporalStability(float stability, double x, double y, double z)
         {
             if (stability >= 1f) return stability;
-            return ProtectionAt(x, y, z) == SpikeTier.Empowered ? 1f : stability;
+            return ProtectionAt(x, y, z) != SpikeTier.Beacon ? 1f : stability;
         }
 
         // Both spikes: no rifts in their chunk.
