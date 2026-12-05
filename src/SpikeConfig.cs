@@ -17,6 +17,15 @@ namespace StabilitySpikes
         /// <summary>Empowered Spike: entity codes it stops spawning in its chunk. Use "*" to stop every creature.</summary>
         public string[] EmpoweredBlockedEntities = new[] { "drifter-*", "bowtorn-*", "shiver-*" };
 
+        /// <summary>Share of stability loss that is cancelled while you hold a Stable Beacon (or Stability Lantern) in either hand. 0.5 = loss is halved.</summary>
+        public float HeldBeaconLossReduction = 0.5f;
+        /// <summary>With a Stable Beacon (or Stability Lantern) in both hands, your stability never drops below this.</summary>
+        public float BothHandsMinStability = 0.5f;
+        /// <summary>A placed beacon, spike or lantern breaks any rift within this many blocks...</summary>
+        public float RiftBreakRadius = 6f;
+        /// <summary>...after the rift has been in range for this many seconds.</summary>
+        public float RiftBreakSeconds = 20f;
+
         /// <summary>Stability Lantern: radius (blocks) of the stability overlay. Client side.</summary>
         public int LanternOverlayRadius = 12;
         /// <summary>Stability Lantern: a placed lantern shows its overlay while you are within this many blocks of it. Client side.</summary>

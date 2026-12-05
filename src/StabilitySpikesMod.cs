@@ -27,6 +27,7 @@ namespace StabilitySpikes
         readonly Dictionary<BlockPos, SpikeTier> beacons = new Dictionary<BlockPos, SpikeTier>();
         // Immutable snapshots, swapped on change, so the stability hook can read them from any thread.
         Vec3d[] beaconCenters = Array.Empty<Vec3d>();
+        public Vec3d[] BeaconCenters => beaconCenters;
         Dictionary<long, SpikeTier> protectedChunks = new Dictionary<long, SpikeTier>();
 
         public override void Start(ICoreAPI api)
@@ -63,6 +64,7 @@ namespace StabilitySpikes
             sapi.Event.OnTrySpawnEntity += OnTrySpawnEntity;
             sapi.Event.OnEntitySpawn += OnEntitySpawn;
             HookEvent("Vintagestory.GameContent.ModSystemRifts", "OnTrySpawnRift", nameof(OnTrySpawnRift));
+            new HeldBeaconsAndRifts(sapi, this);
         }
 
         // --- Registry --------------------------------------------------------

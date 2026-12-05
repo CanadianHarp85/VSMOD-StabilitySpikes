@@ -8,7 +8,7 @@
   "item-glowingbrick": "Glowing Brick",
   "itemdesc-glowingbrick": "Shape it with a chisel and any stone block into a Stable Beacon, or mortar 8 of them together into Glowing Bricks.",
   "block-stablebeacon": "Stable Beacon",
-  "blockdesc-stablebeacon": "A small temporal green lamp. Standing near it slowly restores your temporal stability.",
+  "blockdesc-stablebeacon": "A small temporal-green lamp. Standing near it slowly restores your temporal stability. Holding one halves your stability loss; one in each hand keeps you above 50%. A placed beacon within 6 blocks of a rift breaks it after 20 seconds.",
   "block-stabilityspike-basic": "Stability Spike",
   "blockdesc-stabilityspike-basic": "Stops rifts, drifter spawns and stability loss above Y 60 in its chunk, and restores the stability of anyone nearby.",
   "block-stabilityspike-empowered": "Empowered Stability Spike",

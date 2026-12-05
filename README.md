@@ -22,7 +22,8 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 
 | Block | Effect |
 |---|---|
-| Stable Beacon | Players within 6 blocks regain 1% temporal stability per second. |
+| Stable Beacon | Players within 6 blocks regain 1% temporal stability per second. A placed beacon (or spike or lantern) within 6 blocks of a rift breaks it after 20 seconds. |
+| Held Stable Beacon | In either hand: your stability loss is halved. One in each hand: your stability can't drop below 50%. (Stability Lanterns count too.) |
 | Stability Lantern | Hold it (either hand) or stand within 16 blocks of a placed one: the ground within 12 blocks glows faintly green where it is stable and faintly red where it is not, with the edges of unstable areas marked brighter. When placed it also works as a Stable Beacon. |
 | Stability Spike | Beacon effect, plus no rifts, no drifter spawns and no stability loss above Y 60 in its chunk. |
 | Empowered Spike | Beacon effect, plus no rifts, no temporal creature spawns (drifters, bowtorns, shivers) and no stability loss above Y 0 in its chunk. |
