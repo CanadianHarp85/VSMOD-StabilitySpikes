@@ -71,3 +71,9 @@ or pass `-p:VintageStoryPath=...` to `dotnet build` if yours is elsewhere. The p
 written to `dist/`.
 
 `tools/generate_assets.py` regenerates the block shapes and textures (needs Pillow).
+
+## License
+
+See [LICENSE](LICENSE). In short: anyone may update this mod for newer Vintage Story versions without asking, as long as they credit Gecko (CanadianHarp85) for the idea and publicly say the mod was built in whole or in part by Claude and/or ChatGPT.
+
+This mod was built with the help of Claude.
