@@ -39,6 +39,17 @@ namespace StabilitySpikes
         /// <summary>...after the rift has been in range for this many seconds.</summary>
         public float RiftBreakSeconds = 20f;
 
+        /// <summary>Creatures that hate placed Stable Beacons, Stability Spikes and Stability Lanterns and try to break them.</summary>
+        public string[] BeaconHaters = new[] { "drifter-*", "shiver-*", "bowtorn-*" };
+        /// <summary>How far (blocks) those creatures notice a placed beacon, spike or lantern.</summary>
+        public float BeaconHaterRange = 16f;
+        /// <summary>Hits needed to break a Stable Beacon / Stability Lantern, a Stability Spike, and an Empowered Spike.</summary>
+        public int BeaconHitsToBreak = 6;
+        public int SpikeHitsToBreak = 12;
+        public int EmpoweredSpikeHitsToBreak = 20;
+        /// <summary>Whether a block broken by creatures drops itself.</summary>
+        public bool DropWhenBrokenByCreatures = true;
+
         /// <summary>Stability Lantern: radius (blocks) of the stability overlay. Client side.</summary>
         public int LanternOverlayRadius = 12;
         /// <summary>Stability Lantern: a placed lantern shows its overlay while you are within this many blocks of it. Client side.</summary>

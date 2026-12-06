@@ -7,6 +7,9 @@ using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.API.Util;
+using Vintagestory.GameContent;
+using Newtonsoft.Json.Linq;
+using Vintagestory.API.Datastructures;
 
 namespace StabilitySpikes
 {
@@ -69,6 +72,8 @@ namespace StabilitySpikes
             sapi.Event.RegisterGameTickListener(OnServerTick1s, 1000);
             sapi.Event.OnTrySpawnEntity += OnTrySpawnEntity;
             sapi.Event.OnEntitySpawn += OnEntitySpawn;
+            sapi.Event.OnEntitySpawn += AddBeaconHatred;
+            sapi.Event.OnEntityLoaded += AddBeaconHatred;
             HookEvent("Vintagestory.GameContent.ModSystemRifts", "OnTrySpawnRift", nameof(OnTrySpawnRift));
             riftHelper = new HeldBeaconsAndRifts(sapi, this);
             HookEvent("Vintagestory.GameContent.ModSystemRifts", "OnRiftSpawned", nameof(OnRiftSpawned));
@@ -84,6 +89,7 @@ namespace StabilitySpikes
         public void RemoveBeacon(BlockPos pos)
         {
             lock (regLock) { if (beacons.Remove(pos)) Rebuild(); }
+            beaconHits.Remove(pos);
         }
 
         void Rebuild()
@@ -181,6 +187,64 @@ namespace StabilitySpikes
         void OnTrySpawnRift(BlockPos pos, ref EnumHandling handling)
         {
             if (ProtectionAt(pos.X, pos.Y, pos.Z) != SpikeTier.Beacon) handling = EnumHandling.PreventDefault;
+        }
+
+        // --- Creatures that attack beacons ------------------------------------
+
+        readonly Dictionary<BlockPos, int> beaconHits = new Dictionary<BlockPos, int>();
+
+        void AddBeaconHatred(Entity entity)
+        {
+            try
+            {
+                if (entity is not EntityAgent agent || entity.Code == null) return;
+                if (!WildcardUtil.Match(Config.BeaconHaters, entity.Code.Path)) return;
+                var ai = entity.GetBehavior<EntityBehaviorTaskAI>();
+                if (ai?.PathTraverser == null || ai.TaskManager.GetTask(AiTaskAttackBeacon.TaskId) != null) return;
+                var task = new AiTaskAttackBeacon(agent, new JsonObject(new JObject()), new JsonObject(new JObject()), this);
+                ai.TaskManager.AddTask(task);
+                task.AfterInitialize();
+            }
+            catch (Exception e)
+            {
+                api.Logger.Warning("[stabilityspikes] Could not add beacon-attack AI to {0}: {1}", entity.Code, e.Message);
+            }
+        }
+
+        /// <summary>True if a placed stable beacon, spike or lantern is at this position.</summary>
+        public bool IsHatedBeaconAt(BlockPos pos)
+        {
+            lock (regLock) return beacons.TryGetValue(pos, out var v) && !v.unstable;
+        }
+
+        /// <summary>A creature hit the beacon at pos. Breaks it after enough hits.</summary>
+        public void HitBeacon(BlockPos pos)
+        {
+            SpikeTier tier;
+            lock (regLock)
+            {
+                if (!beacons.TryGetValue(pos, out var v) || v.unstable) return;
+                tier = v.tier;
+            }
+            int needed = tier == SpikeTier.Empowered ? Config.EmpoweredSpikeHitsToBreak : tier == SpikeTier.Spike ? Config.SpikeHitsToBreak : Config.BeaconHitsToBreak;
+            beaconHits.TryGetValue(pos, out int hits);
+            hits++;
+
+            var ba = sapi.World.BlockAccessor;
+            var block = ba.GetBlock(pos);
+            sapi.World.PlaySoundAt(new AssetLocation("game:sounds/block/anvil" + (1 + sapi.World.Rand.Next(3))), pos.X + 0.5, pos.Y + 0.5, pos.Z + 0.5, null, true, 16, 0.8f);
+            sapi.World.SpawnCubeParticles(pos, pos.ToVec3d().Add(0.5, 0.8, 0.5), 0.6f, 8, 0.5f);
+
+            if (hits >= Math.Max(1, needed))
+            {
+                beaconHits.Remove(pos);
+                ba.BreakBlock(pos, null, Config.DropWhenBrokenByCreatures ? 1f : 0f);
+            }
+            else
+            {
+                beaconHits[pos.Copy()] = hits;
+                ba.DamageBlock(pos, BlockFacing.UP, block.Resistance * hits / needed);
+            }
         }
 
         // Unstable beacons: a newly spawned rift near one is moved next to it.

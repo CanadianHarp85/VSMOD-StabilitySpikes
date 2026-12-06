@@ -32,6 +32,13 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 
 All numbers can be changed in `VintagestoryData/ModConfig/stabilityspikes.json`.
 
+### Creatures hate them
+
+Drifters, shivers and bowtorn that come within 16 blocks of a placed Stable Beacon, Stability Lantern or
+Stability Spike walk over and hit it (when they aren't busy chasing a player). A beacon or lantern breaks after
+6 hits, a spike after 12 and an Empowered Spike after 20. It drops as an item when it breaks. Locusts and bells
+ignore them, and nothing attacks the instability set.
+
 ## The instability set
 
 Everything above has a rust-coloured opposite with a reddish-brown glow, made the same way but starting from
