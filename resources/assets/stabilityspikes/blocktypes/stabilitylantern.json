@@ -124,5 +124,6 @@
     "scale": 3.5
   },
   "maxStackSize": 4,
-  "materialDensity": 1500
+  "materialDensity": 1500,
+  "storageFlags": 257
 }

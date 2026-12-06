@@ -6,7 +6,7 @@
     "SniperGecko"
   ],
   "description": "Brew luminescent grease, fire glowing bricks and build Stable Beacons and Stability Spikes. Beacons restore your temporal stability; spikes stop rifts and drifters in their chunk, and empowered spikes stop stability loss too. Built with the help of Claude.",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,
