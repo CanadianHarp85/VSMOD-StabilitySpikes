@@ -74,6 +74,6 @@ written to `dist/`.
 
 ## License
 
-See [LICENSE](LICENSE). In short: anyone may update this mod for newer Vintage Story versions without asking, as long as they credit Gecko (CanadianHarp85) for the idea and publicly say the mod was built in whole or in part by Claude and/or ChatGPT.
+See [LICENSE](LICENSE). In short: anyone may update this mod for newer Vintage Story versions without asking, as long as they credit SniperGecko for the idea and publicly say the mod was built in whole or in part by Claude and/or ChatGPT.
 
 This mod was built with the help of Claude.
