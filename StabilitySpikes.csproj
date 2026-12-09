@@ -13,6 +13,10 @@
     <VintageStoryApi Condition="'$(VintageStoryApi)' == ''">$(VintageStoryPath)\VintagestoryAPI.dll</VintageStoryApi>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(VintageStoryPath)/Lib/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="VintagestoryAPI">
       <HintPath>$(VintageStoryApi)</HintPath>
       <Private>false</Private>

@@ -84,3 +84,7 @@ written to `dist/`.
 See [LICENSE](LICENSE). In short: anyone may update this mod for newer Vintage Story versions without asking, as long as they credit SniperGecko for the idea and publicly say the mod was built in whole or in part by Claude and/or ChatGPT.
 
 This mod was built with the help of Claude.
+
+## Spike spears
+
+Craft either spear by placing a steel spearhead above its matching empowered spike in the crafting grid. The held spear projects a moving aura using the configured beacon radius (six blocks by default). It retains steel spear damage against ordinary targets. Thrusts and throws deal triple damage to rust creatures with the Stability Spear, or to Valkoyev, Archvalkoyev, and Tungster with the Instability Spear.

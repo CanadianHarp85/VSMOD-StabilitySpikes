@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
@@ -97,7 +98,7 @@ namespace StabilitySpikes
         {
             var cfg = mod.Config;
             if (cfg.RiftBreakRadius <= 0) return;
-            var beacons = mod.BeaconCenters;
+            var beacons = mod.BeaconCenters.Concat(mod.HeldStable).ToArray();
             if (beacons.Length == 0) { riftTimers.Clear(); return; }
             if (!ResolveRifts()) return;
 
@@ -142,15 +143,17 @@ namespace StabilitySpikes
             try
             {
                 var cfg = mod.Config;
-                var centers = mod.UnstableCenters;
+                var centers = mod.UnstableCenters.Concat(mod.HeldUnstable).ToArray();
                 if (rift == null || centers.Length == 0 || cfg.RiftAttractRange <= 0 || !ResolveRifts()) return;
                 var pos = riftPosField.GetValue(rift) as Vec3d;
                 if (pos == null) return;
 
+                int dimension = new BlockPos(0).SetAndCorrectDimension(pos).dimension;
                 Vec3d best = null;
                 double bestD = cfg.RiftAttractRange * cfg.RiftAttractRange;
                 foreach (var c in centers)
                 {
+                    if (new BlockPos(0).SetAndCorrectDimension(c).dimension != dimension) continue;
                     double d = c.HorizontalSquareDistanceTo(pos.X, pos.Z);
                     if (d <= bestD) { bestD = d; best = c; }
                 }
@@ -159,10 +162,10 @@ namespace StabilitySpikes
                 var rand = sapi.World.Rand;
                 double angle = rand.NextDouble() * GameMath.TWOPI;
                 double dist = 3 + rand.NextDouble() * 4;
-                var bp = new BlockPos((int)Math.Floor(best.X + Math.Cos(angle) * dist), 0, (int)Math.Floor(best.Z + Math.Sin(angle) * dist), 0);
+                var bp = new BlockPos((int)Math.Floor(best.X + Math.Cos(angle) * dist), 0, (int)Math.Floor(best.Z + Math.Sin(angle) * dist), dimension);
                 bp.Y = sapi.World.BlockAccessor.GetTerrainMapheightAt(bp);
                 float size = riftSizeField != null ? (float)riftSizeField.GetValue(rift) : 3f;
-                riftPosField.SetValue(rift, new Vec3d(bp.X + 0.5, bp.Y + size / 2f + 1, bp.Z + 0.5));
+                riftPosField.SetValue(rift, new Vec3d(bp.X + 0.5, bp.InternalY + size / 2f + 1, bp.Z + 0.5));
             }
             catch (Exception e)
             {

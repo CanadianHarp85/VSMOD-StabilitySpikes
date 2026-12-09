@@ -1,4 +1,8 @@
 {
+  "item-spikespear-stable": "Stability Spear",
+  "itemdesc-spikespear-stable": "While held, carries the effects of an empowered Stability Spike. Thrusts and throws deal triple damage to rust creatures.",
+  "item-spikespear-unstable": "Instability Spear",
+  "itemdesc-spikespear-unstable": "While held, carries the effects of an empowered Instability Spike. Thrusts and throws deal triple damage to Valkoyev, Archvalkoyev, and Tungster.",
   "item-temporaltallow": "Temporal Tallow",
   "itemdesc-temporaltallow": "Ten portions of animal fat packed around a temporal gear (you keep the gear). Seal it in a barrel for 48 hours.",
   "item-luminescentgrease": "Luminescent Grease",

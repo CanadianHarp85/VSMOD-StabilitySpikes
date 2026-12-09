@@ -1,0 +1,112 @@
+{
+  "code": "spikespear",
+  "class": "ItemSpear",
+  "variantgroups": [
+    {
+      "code": "polarity",
+      "states": [
+        "stable",
+        "unstable"
+      ]
+    }
+  ],
+  "texturesByType": {
+    "*-stable": {
+      "pole": {
+        "base": "stabilityspikes:block/pole"
+      },
+      "joint": {
+        "base": "stabilityspikes:block/joint-gold"
+      },
+      "crystal": {
+        "base": "stabilityspikes:block/crystal-quartz"
+      }
+    },
+    "*-unstable": {
+      "pole": {
+        "base": "stabilityspikes:block/rustpole"
+      },
+      "joint": {
+        "base": "stabilityspikes:block/rustjoint-gold"
+      },
+      "crystal": {
+        "base": "stabilityspikes:block/rustcrystal-quartz"
+      }
+    }
+  },
+  "shape": {
+    "base": "stabilityspikes:item/spikespear"
+  },
+  "tags": [
+    "weapon",
+    "weapon-melee",
+    "weapon-spear"
+  ],
+  "damagedby": [
+    "attacking"
+  ],
+  "tool": "spear",
+  "behaviors": [
+    {
+      "name": "Buffable"
+    },
+    {
+      "name": "AnimationAuthoritative"
+    }
+  ],
+  "heldTpIdleAnimation": "spearidle",
+  "heldRightReadyAnimation": "spearidle",
+  "heldTpHitAnimation": "spearhit",
+  "attackRange": 3.5,
+  "attackpower": 4.4,
+  "durability": 700,
+  "attributes": {
+    "damage": 7,
+    "damageTier": 2,
+    "spearEntityCode": "stabilityspikes:spikespear-projectile-{polarity}",
+    "heldItemPitchFollow": 1,
+    "rangedWeaponsSpeedMul": 0.5
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "tools": [
+      "*"
+    ],
+    "almostmods": [
+      "*"
+    ]
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": 33,
+      "y": 0,
+      "z": -127
+    },
+    "origin": {
+      "x": 1.15,
+      "y": 0.05,
+      "z": 0.5
+    },
+    "scale": 1.8
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -1.29,
+      "y": 0.03,
+      "z": -0.57
+    },
+    "rotation": {
+      "x": -90,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.6,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 0.8
+  }
+}

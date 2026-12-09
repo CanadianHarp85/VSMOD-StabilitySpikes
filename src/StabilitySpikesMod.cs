@@ -26,6 +26,11 @@ namespace StabilitySpikes
         ICoreServerAPI sapi;
         public StabilityLanternOverlay LanternOverlay { get; private set; }
         HeldBeaconsAndRifts riftHelper;
+        SpikeSpearCombat spearCombat;
+        volatile Vec3d[] heldStable = Array.Empty<Vec3d>();
+        volatile Vec3d[] heldUnstable = Array.Empty<Vec3d>();
+        internal Vec3d[] HeldStable => heldStable;
+        internal Vec3d[] HeldUnstable => heldUnstable;
 
         readonly object regLock = new object();
         readonly Dictionary<BlockPos, (SpikeTier tier, bool unstable)> beacons = new Dictionary<BlockPos, (SpikeTier, bool)>();
@@ -64,11 +69,14 @@ namespace StabilitySpikes
         public override void StartClientSide(ICoreClientAPI capi)
         {
             LanternOverlay = new StabilityLanternOverlay(capi, this);
+            capi.Event.RegisterGameTickListener(_ => UpdateHeldSpearCenters(), 250);
         }
 
         public override void StartServerSide(ICoreServerAPI sapi)
         {
             this.sapi = sapi;
+            spearCombat = new SpikeSpearCombat(sapi);
+            sapi.Event.RegisterGameTickListener(_ => UpdateHeldSpearCenters(), 250);
             sapi.Event.RegisterGameTickListener(OnServerTick1s, 1000);
             sapi.Event.OnTrySpawnEntity += OnTrySpawnEntity;
             sapi.Event.OnEntitySpawn += OnEntitySpawn;
@@ -78,6 +86,24 @@ namespace StabilitySpikes
             riftHelper = new HeldBeaconsAndRifts(sapi, this);
             HookEvent("Vintagestory.GameContent.ModSystemRifts", "OnRiftSpawned", nameof(OnRiftSpawned));
         }
+
+        void UpdateHeldSpearCenters()
+        {
+            var stable = new List<Vec3d>();
+            var unstable = new List<Vec3d>();
+            foreach (var player in api.World.AllOnlinePlayers)
+            {
+                if (player.Entity is not { Alive: true, Teleporting: false } entity) continue;
+                var right = SpikeSpearCombat.Polarity(entity.RightHandItemSlot);
+                var left = SpikeSpearCombat.Polarity(entity.LeftHandItemSlot);
+                if (right == SpearPolarity.Stable || left == SpearPolarity.Stable) stable.Add(entity.Pos.XYZ);
+                if (right == SpearPolarity.Unstable || left == SpearPolarity.Unstable) unstable.Add(entity.Pos.XYZ);
+            }
+            heldStable = stable.ToArray();
+            heldUnstable = unstable.ToArray();
+        }
+
+        public override void Dispose() => spearCombat?.Dispose();
 
         // --- Registry --------------------------------------------------------
 
@@ -135,9 +161,9 @@ namespace StabilitySpikes
         }
 
         /// <summary>Highest spike tier that protects this position, or Beacon if none.</summary>
-        SpikeTier ProtectionAt(double x, double y, double z) => TierAt(protectedChunks, x, y, z);
+        SpikeTier ProtectionAt(double x, double y, double z) => IsNear(heldStable, x, y, z) ? SpikeTier.Empowered : TierAt(protectedChunks, x, y, z);
         /// <summary>Highest instability spike tier affecting this position, or Beacon if none.</summary>
-        SpikeTier InstabilityAt(double x, double y, double z) => TierAt(destabilizedChunks, x, y, z);
+        SpikeTier InstabilityAt(double x, double y, double z) => IsNear(heldUnstable, x, y, z) ? SpikeTier.Empowered : TierAt(destabilizedChunks, x, y, z);
 
         SpikeTier TierAt(Dictionary<long, SpikeTier> chunks, double x, double y, double z)
         {
@@ -186,7 +212,7 @@ namespace StabilitySpikes
         // Both spikes: no rifts in their chunk.
         void OnTrySpawnRift(BlockPos pos, ref EnumHandling handling)
         {
-            if (ProtectionAt(pos.X, pos.Y, pos.Z) != SpikeTier.Beacon) handling = EnumHandling.PreventDefault;
+            if (ProtectionAt(pos.X, pos.InternalY, pos.Z) != SpikeTier.Beacon) handling = EnumHandling.PreventDefault;
         }
 
         // --- Creatures that attack beacons ------------------------------------
@@ -269,7 +295,7 @@ namespace StabilitySpikes
         {
             if (entity is EntityPlayer || entity is EntityItem) return;
             var p = entity.Pos;
-            if (!IsBlocked(entity.Code, p.X, p.Y, p.Z)) return;
+            if (!IsBlocked(entity.Code, p.X, p.InternalY, p.Z)) return;
             sapi.Event.EnqueueMainThreadTask(() =>
             {
                 if (entity.Alive) entity.Die(EnumDespawnReason.Removed);
@@ -279,7 +305,7 @@ namespace StabilitySpikes
         // All three blocks: players nearby regain stability.
         void OnServerTick1s(float dt)
         {
-            if (beaconCenters.Length == 0 && unstableCenters.Length == 0) return;
+            if (beaconCenters.Length == 0 && unstableCenters.Length == 0 && heldStable.Length == 0 && heldUnstable.Length == 0) return;
             if (!sapi.World.Config.GetBool("temporalStability", true)) return;
 
             foreach (IServerPlayer plr in sapi.World.AllOnlinePlayers)
@@ -287,8 +313,8 @@ namespace StabilitySpikes
                 var ent = plr.Entity;
                 if (ent == null || plr.ConnectionState != EnumClientState.Playing) continue;
                 double change = 0;
-                if (IsNearBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z)) change += Config.PlayerRecoveryPerSecond * dt;
-                if (IsNearUnstableBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z)) change -= Config.PlayerDrainPerSecond * dt;
+                if (IsNearBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z) || IsNear(heldStable, ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z)) change += Config.PlayerRecoveryPerSecond * dt;
+                if (IsNearUnstableBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z) || IsNear(heldUnstable, ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z)) change -= Config.PlayerDrainPerSecond * dt;
                 if (change == 0) continue;
                 double cur = ent.WatchedAttributes.GetDouble("temporalStability", 1);
                 double next = GameMath.Clamp(cur + change, 0, 1);
