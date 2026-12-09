@@ -15,9 +15,26 @@ internal sealed class SpikeSpearCombat : System.IDisposable
 
     internal SpikeSpearCombat(ICoreServerAPI api)
     {
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, GuardLostRelicsRigidity);
         rustCreatures = api.EntityTagRegistry.CreateTagSet((System.Collections.Generic.IEnumerable<string>)["rust-creature"]);
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Entity), nameof(Entity.ReceiveDamage)),
             prefix: new HarmonyMethod(typeof(SpikeSpearCombat), nameof(BeforeDamage)));
+    }
+
+    private void GuardLostRelicsRigidity()
+    {
+        var type = AccessTools.TypeByName("LostRelics.Rigidity");
+        var holds = type == null ? null : AccessTools.DeclaredMethod(type, "Holds", [typeof(EntityPlayer)]);
+        if (holds is { IsStatic: true, ReturnType: { } result } && result == typeof(bool))
+            harmony.Patch(holds, prefix: new HarmonyMethod(typeof(SpikeSpearCombat), nameof(BeforeRigidityHolds)));
+    }
+
+    private static bool BeforeRigidityHolds(EntityPlayer __0, ref bool __result)
+    {
+        if (__0?.World?.PlayerByUid(__0.PlayerUID) is IServerPlayer
+            { ConnectionState: EnumClientState.Playing, InventoryManager: not null }) return true;
+        __result = false;
+        return false;
     }
 
     internal static SpearPolarity Polarity(ItemSlot slot) => Polarity(slot?.Itemstack);
@@ -37,9 +54,9 @@ internal sealed class SpikeSpearCombat : System.IDisposable
         var polarity = __0.SourceEntity switch
         {
             IProjectile projectile => Polarity(projectile.ProjectileStack),
-            EntityPlayer source => Polarity(source.RightHandItemSlot),
+            EntityPlayer source => Polarity(source.Player?.InventoryManager?.ActiveHotbarSlot),
             _ when __0.GetCauseEntity() is EntityPlayer attacker && __0.Source == EnumDamageSource.Player
-                => Polarity(attacker.RightHandItemSlot),
+                => Polarity(attacker.Player?.InventoryManager?.ActiveHotbarSlot),
             _ => SpearPolarity.None
         };
         bool opposite = polarity switch

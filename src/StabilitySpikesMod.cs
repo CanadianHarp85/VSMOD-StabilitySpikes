@@ -93,8 +93,10 @@ namespace StabilitySpikes
             var unstable = new List<Vec3d>();
             foreach (var player in api.World.AllOnlinePlayers)
             {
-                if (player.Entity is not { Alive: true, Teleporting: false } entity) continue;
-                var right = SpikeSpearCombat.Polarity(entity.RightHandItemSlot);
+                if (player is IServerPlayer { ConnectionState: not EnumClientState.Playing } ||
+                    player.Entity is not { Alive: true, Teleporting: false } entity ||
+                    entity.World?.PlayerByUid(entity.PlayerUID)?.InventoryManager == null) continue;
+                var right = SpikeSpearCombat.Polarity(player.InventoryManager?.ActiveHotbarSlot);
                 var left = SpikeSpearCombat.Polarity(entity.LeftHandItemSlot);
                 if (right == SpearPolarity.Stable || left == SpearPolarity.Stable) stable.Add(entity.Pos.XYZ);
                 if (right == SpearPolarity.Unstable || left == SpearPolarity.Unstable) unstable.Add(entity.Pos.XYZ);

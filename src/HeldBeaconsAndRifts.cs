@@ -48,7 +48,7 @@ namespace StabilitySpikes
             foreach (IServerPlayer plr in sapi.World.AllOnlinePlayers)
             {
                 var ent = plr.Entity;
-                if (ent == null || plr.ConnectionState != EnumClientState.Playing) continue;
+                if (ent == null || plr.ConnectionState != EnumClientState.Playing || plr.InventoryManager == null) continue;
 
                 double cur = ent.WatchedAttributes.GetDouble("temporalStability", 1);
                 var rslot = plr.InventoryManager.ActiveHotbarSlot;
