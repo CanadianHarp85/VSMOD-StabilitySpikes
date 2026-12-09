@@ -6,7 +6,7 @@ $version = (Get-Content resources/modinfo.json | ConvertFrom-Json).version
 Remove-Item -Recurse -Force pkg -ErrorAction SilentlyContinue
 New-Item -ItemType Directory pkg, dist -Force | Out-Null
 Copy-Item -Recurse resources/* pkg/
-Copy-Item out/StabilitySpikes.dll pkg/
+Copy-Item "out/StabilitySpikes.$version.dll" pkg/
 Copy-Item LICENSE pkg/LICENSE.txt
 $zip = "dist/StabilitySpikes_m$($version)_VS1.22.7.zip"
 Remove-Item $zip -ErrorAction SilentlyContinue
