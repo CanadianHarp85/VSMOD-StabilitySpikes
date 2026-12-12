@@ -1,0 +1,42 @@
+[
+  {
+    "ingredientPattern": "H,S",
+    "width": 1,
+    "height": 2,
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:spearhead-steel"
+      },
+      "S": {
+        "type": "block",
+        "code": "stabilityspikes:stabilityspike-empowered"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "stabilityspikes:spikespear-stable",
+      "stacksize": 1
+    }
+  },
+  {
+    "ingredientPattern": "H,S",
+    "width": 1,
+    "height": 2,
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "game:spearhead-steel"
+      },
+      "S": {
+        "type": "block",
+        "code": "stabilityspikes:instabilityspike-empowered"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "stabilityspikes:spikespear-unstable",
+      "stacksize": 1
+    }
+  }
+]

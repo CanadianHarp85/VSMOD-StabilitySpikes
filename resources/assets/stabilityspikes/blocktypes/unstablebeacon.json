@@ -1,6 +1,6 @@
 {
   "code": "unstablebeacon",
-  "class": "Block",
+  "class": "StabilitySpikesMounted",
   "entityClass": "StabilityBeacon",
   "drawtype": "json",
   "renderpass": "OpaqueNoCull",

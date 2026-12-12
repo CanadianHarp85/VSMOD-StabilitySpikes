@@ -1,0 +1,83 @@
+{
+  "code": "spikespear-projectile",
+  "class": "EntityProjectile",
+  "tags": [
+    "inanimate",
+    "projectile"
+  ],
+  "hitboxSize": {
+    "x": 0.125,
+    "y": 0.125
+  },
+  "variantgroups": [
+    {
+      "code": "polarity",
+      "states": [
+        "stable",
+        "unstable"
+      ]
+    }
+  ],
+  "attributes": {
+    "isProjectile": true
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "stabilityspikes:item/spikespear",
+      "offsetX": -0.8125
+    },
+    "texturesByType": {
+      "*-stable": {
+        "pole": {
+          "base": "stabilityspikes:block/pole"
+        },
+        "joint": {
+          "base": "stabilityspikes:block/joint-gold"
+        },
+        "crystal": {
+          "base": "stabilityspikes:block/crystal-quartz"
+        }
+      },
+      "*-unstable": {
+        "pole": {
+          "base": "stabilityspikes:block/rustpole"
+        },
+        "joint": {
+          "base": "stabilityspikes:block/rustjoint-gold"
+        },
+        "crystal": {
+          "base": "stabilityspikes:block/rustcrystal-quartz"
+        }
+      }
+    },
+    "behaviors": [
+      {
+        "code": "passivephysics",
+        "groundDragFactor": 1,
+        "airDragFactor": 0.25,
+        "gravityFactor": 0.75
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "passivephysics",
+        "groundDragFactor": 1,
+        "airDragFactor": 0.25,
+        "gravityFactor": 0.75
+      },
+      {
+        "code": "despawn",
+        "minSeconds": 600
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ]
+  }
+}
