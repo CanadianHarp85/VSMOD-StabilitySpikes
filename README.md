@@ -22,6 +22,8 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 
 ## Effects
 
+Beacons and spikes can be placed upright, hung upside down, or mounted on any wall face.
+
 | Block | Effect |
 |---|---|
 | Stable Beacon | Players within 6 blocks regain 1% temporal stability per second. A placed beacon (or spike or lantern) within 6 blocks of a rift breaks it after 20 seconds. |
@@ -29,6 +31,10 @@ Stable Beacons and Stability Spikes to hold back temporal instability.
 | Stability Lantern | Hold it (either hand) or stand within 16 blocks of a placed one: the ground within 12 blocks glows faintly green where it is stable and faintly red where it is not, with the edges of unstable areas marked brighter. When placed it also works as a Stable Beacon. |
 | Stability Spike | Beacon effect, plus no rifts, no drifter spawns and no stability loss above Y 60 in its chunk. |
 | Empowered Spike | Beacon effect, plus no rifts, no temporal creature spawns (drifters, bowtorns, shivers) and no stability loss above Y 0 in its chunk. |
+
+**Tainted Soil** is a breakable, nutrientless version of Devastated Soil. Standing on it drains 0.2 percentage points of temporal stability per second.
+
+A placed Empowered Stability Spike checks its loaded chunk every 30 seconds. It can restore one barren, rammed, packed, devastated, or tainted block within eight vertical blocks of the spike per check. Restored blocks become medium-fertility soil, with a 2% chance of high-fertility soil.
 
 All numbers can be changed in `VintagestoryData/ModConfig/stabilityspikes.json`.
 

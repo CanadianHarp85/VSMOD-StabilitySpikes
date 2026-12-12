@@ -46,5 +46,7 @@
   "blockdesc-rustedbricks": "Decorative bricks with a dull reddish-brown glow. Can be chiseled.",
   "info-unbeacon": "Drains temporal stability within {0} blocks and draws rifts toward itself.",
   "info-unspike": "Destabilizes this chunk above Y {0}.",
-  "info-unempowered": "Badly destabilizes this chunk above Y {0}."
+  "info-unempowered": "Badly destabilizes this chunk above Y {0}.",
+  "block-taintedsoil-*": "Tainted Soil",
+  "info-soil-recovery": "Slowly restores degraded soil in this chunk."
 }

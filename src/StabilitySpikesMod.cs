@@ -47,6 +47,7 @@ namespace StabilitySpikes
         public override void Start(ICoreAPI api)
         {
             this.api = api;
+            api.RegisterBlockClass("StabilitySpikesMounted", typeof(BlockMountedSpike));
             api.RegisterBlockEntityClass("StabilityBeacon", typeof(BlockEntityStabilityBeacon));
 
             try
@@ -307,7 +308,6 @@ namespace StabilitySpikes
         // All three blocks: players nearby regain stability.
         void OnServerTick1s(float dt)
         {
-            if (beaconCenters.Length == 0 && unstableCenters.Length == 0 && heldStable.Length == 0 && heldUnstable.Length == 0) return;
             if (!sapi.World.Config.GetBool("temporalStability", true)) return;
 
             foreach (IServerPlayer plr in sapi.World.AllOnlinePlayers)
@@ -317,6 +317,14 @@ namespace StabilitySpikes
                 double change = 0;
                 if (IsNearBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z) || IsNear(heldStable, ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z)) change += Config.PlayerRecoveryPerSecond * dt;
                 if (IsNearUnstableBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z) || IsNear(heldUnstable, ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z)) change -= Config.PlayerDrainPerSecond * dt;
+                if (ent.OnGround)
+                {
+                    var feet = new BlockPos((int)Math.Floor(ent.Pos.X), (int)Math.Floor(ent.Pos.Y - .05),
+                        (int)Math.Floor(ent.Pos.Z), ent.Pos.Dimension);
+                    if (sapi.World.BlockAccessor.GetBlock(feet).Code is { Domain: "stabilityspikes" } code &&
+                        code.Path.StartsWith("taintedsoil-", StringComparison.Ordinal))
+                        change -= 0.002 * dt;
+                }
                 if (change == 0) continue;
                 double cur = ent.WatchedAttributes.GetDouble("temporalStability", 1);
                 double next = GameMath.Clamp(cur + change, 0, 1);
