@@ -14,10 +14,10 @@ namespace StabilitySpikes
     {
         readonly ICoreServerAPI sapi;
         readonly StabilitySpikesMod mod;
-        readonly Dictionary<string, double> lastStability = new Dictionary<string, double>();
+        readonly Dictionary<string, (double Value, int Dimension)> lastStability = new();
 
         // Rifts (by id) currently in range of a placed beacon, with when that started (ms).
-        readonly Dictionary<int, long> riftTimers = new Dictionary<int, long>();
+        readonly Dictionary<int, (object Rift, long Since)> riftTimers = new();
         ModSystem riftSys;
         FieldInfo riftsByIdField;
         FieldInfo riftPosField, riftDieField, riftIdField, riftSizeField;
@@ -27,6 +27,7 @@ namespace StabilitySpikes
         {
             this.sapi = sapi;
             this.mod = mod;
+            sapi.Event.PlayerDisconnect += player => lastStability.Remove(player.PlayerUID);
             sapi.Event.RegisterGameTickListener(OnTick250ms, 250);
             sapi.Event.RegisterGameTickListener(OnTick1s, 1000);
         }
@@ -43,12 +44,21 @@ namespace StabilitySpikes
         void OnTick250ms(float dt)
         {
             var cfg = mod.Config;
-            if (!sapi.World.Config.GetBool("temporalStability", true)) return;
+            if (!sapi.World.Config.GetBool("temporalStability", true))
+            {
+                lastStability.Clear();
+                return;
+            }
 
             foreach (IServerPlayer plr in sapi.World.AllOnlinePlayers)
             {
                 var ent = plr.Entity;
-                if (ent == null || plr.ConnectionState != EnumClientState.Playing || plr.InventoryManager == null) continue;
+                if (ent is not { Alive: true, Teleporting: false } || plr.ConnectionState != EnumClientState.Playing ||
+                    plr.InventoryManager == null)
+                {
+                    lastStability.Remove(plr.PlayerUID);
+                    continue;
+                }
 
                 double cur = ent.WatchedAttributes.GetDouble("temporalStability", 1);
                 var rslot = plr.InventoryManager.ActiveHotbarSlot;
@@ -58,8 +68,10 @@ namespace StabilitySpikes
                 bool stableHeld = right || left, unstableHeld = uright || uleft;
                 double updated = cur;
 
-                if (stableHeld != unstableHeld && lastStability.TryGetValue(plr.PlayerUID, out double prev) && cur < prev)
+                if (stableHeld != unstableHeld && lastStability.TryGetValue(plr.PlayerUID, out var sample) &&
+                    sample.Dimension == ent.Pos.Dimension && cur < sample.Value)
                 {
+                    double prev = sample.Value;
                     double lost = prev - cur;
                     // Stable beacon: give back part of what was lost. Unstable beacon: lose that much again.
                     updated = stableHeld
@@ -69,7 +81,7 @@ namespace StabilitySpikes
                 if (right && left && updated < cfg.BothHandsMinStability) updated = cfg.BothHandsMinStability;
                 if (uright && uleft && updated > cfg.BothHandsUnstableMaxStability) updated = cfg.BothHandsUnstableMaxStability;
                 if (updated != cur) ent.WatchedAttributes.SetDouble("temporalStability", updated);
-                lastStability[plr.PlayerUID] = updated;
+                lastStability[plr.PlayerUID] = (updated, ent.Pos.Dimension);
             }
         }
 
@@ -97,7 +109,7 @@ namespace StabilitySpikes
         void OnTick1s(float dt)
         {
             var cfg = mod.Config;
-            if (cfg.RiftBreakRadius <= 0) return;
+            if (cfg.RiftBreakRadius <= 0) { riftTimers.Clear(); return; }
             var beacons = mod.BeaconCenters.Concat(mod.HeldStable).ToArray();
             if (beacons.Length == 0) { riftTimers.Clear(); return; }
             if (!ResolveRifts()) return;
@@ -124,17 +136,29 @@ namespace StabilitySpikes
                 if (!near) continue;
 
                 seen.Add(id);
-                if (!riftTimers.TryGetValue(id, out long since)) { riftTimers[id] = now; continue; }
-                if (now - since < cfg.RiftBreakSeconds * 1000) continue;
-
-                // Fade it out over a few seconds; the rift system removes it and tells clients.
+                if (!ReadyToClose(id, rift, now, cfg.RiftBreakSeconds * 1000)) continue;
                 double die = (double)riftDieField.GetValue(rift);
-                riftDieField.SetValue(rift, Math.Min(die, totalHours + 0.05));
+                if (die <= totalHours + .05) continue;
+
+                // Stand Resolute keeps bottled rifts alive until explicitly released from its save list.
+                var bottled = sapi.ModLoader.GetModSystem("StandResolute.RiftBottleSystem");
+                bottled?.GetType().GetMethod("Forget", new[] { typeof(int) })?.Invoke(bottled, new object[] { id });
+                riftDieField.SetValue(rift, totalHours + .05);
             }
 
             var stale = new List<int>();
             foreach (var id in riftTimers.Keys) if (!seen.Contains(id)) stale.Add(id);
             foreach (var id in stale) riftTimers.Remove(id);
+        }
+
+        internal bool ReadyToClose(int id, object rift, long now, double delayMs)
+        {
+            if (!riftTimers.TryGetValue(id, out var timer) || !ReferenceEquals(timer.Rift, rift))
+            {
+                riftTimers[id] = (rift, now);
+                return delayMs <= 0;
+            }
+            return now - timer.Since >= delayMs;
         }
 
         /// <summary>Move a newly spawned rift next to the nearest unstable beacon in range (if any).</summary>
@@ -160,17 +184,39 @@ namespace StabilitySpikes
                 if (best == null) return;
 
                 var rand = sapi.World.Rand;
-                double angle = rand.NextDouble() * GameMath.TWOPI;
-                double dist = 3 + rand.NextDouble() * 4;
-                var bp = new BlockPos((int)Math.Floor(best.X + Math.Cos(angle) * dist), 0, (int)Math.Floor(best.Z + Math.Sin(angle) * dist), dimension);
-                bp.Y = sapi.World.BlockAccessor.GetTerrainMapheightAt(bp);
-                float size = riftSizeField != null ? (float)riftSizeField.GetValue(rift) : 3f;
-                riftPosField.SetValue(rift, new Vec3d(bp.X + 0.5, bp.InternalY + size / 2f + 1, bp.Z + 0.5));
+                var blocks = sapi.World.BlockAccessor;
+                for (int attempt = 0; attempt < 8; attempt++)
+                {
+                    double angle = rand.NextDouble() * GameMath.TWOPI;
+                    double dist = 3 + rand.NextDouble() * 4;
+                    var site = new BlockPos((int)Math.Floor(best.X + Math.Cos(angle) * dist), 0,
+                        (int)Math.Floor(best.Z + Math.Sin(angle) * dist), dimension);
+                    if (!blocks.IsValidPos(site) || blocks.GetChunkAtBlockPos(site) == null) continue;
+                    site.Y = blocks.GetTerrainMapheightAt(site);
+                    if (!AttractionSiteClear(blocks, site)) continue;
+
+                    float size = riftSizeField != null ? (float)riftSizeField.GetValue(rift) : 3f;
+                    riftPosField.SetValue(rift, new Vec3d(site.X + .5, site.InternalY + size / 2 + 1, site.Z + .5));
+                    break;
+                }
             }
             catch (Exception e)
             {
                 sapi.Logger.Warning("[stabilityspikes] Could not move rift: {0}", e.Message);
             }
+        }
+
+        internal static bool AttractionSiteClear(IBlockAccessor blocks, BlockPos surface)
+        {
+            var lower = surface.UpCopy();
+            var upper = surface.UpCopy(2);
+            return blocks.IsValidPos(surface) && blocks.IsValidPos(upper) &&
+                blocks.GetChunkAtBlockPos(surface) != null &&
+                blocks.GetBlock(surface).SideSolid[BlockFacing.UP.Index] &&
+                blocks.GetBlock(lower, BlockLayersAccess.Fluid).Id == 0 &&
+                blocks.GetBlock(upper, BlockLayersAccess.Fluid).Id == 0 &&
+                blocks.GetBlock(lower).GetCollisionBoxes(blocks, lower) is not { Length: > 0 } &&
+                blocks.GetBlock(upper).GetCollisionBoxes(blocks, upper) is not { Length: > 0 };
         }
     }
 }

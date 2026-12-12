@@ -63,13 +63,17 @@ internal sealed class SpikeSpearCombat : System.IDisposable
         {
             SpearPolarity.Stable => __instance.Properties.Tags.Overlaps(rustCreatures) ||
                 __instance.Code is { Domain: "retrotale", Path: "bulk" },
-            SpearPolarity.Unstable => __instance.Code is
-                { Domain: "standresolute", Path: "valkoyev" or "archvalkoyev" or "tungster" } or
-                { Domain: "retrotale", Path: "resolute-valkoyev" or "archvalkoyev" or "tungster" },
+            SpearPolarity.Unstable => IsResoluteTarget(__instance.Code),
             _ => false
         };
+
         if (opposite) __1 *= 3;
     }
+
+    internal static bool IsResoluteTarget(AssetLocation code) => code is
+                { Domain: "standresolute", Path: "valkoyev" or "archvalkoyev" or "tungster" } or
+                { Domain: "retrotale", Path: "resolute-valkoyev" or "archvalkoyev" or "tungster" } or
+                { Domain: "rustremover", Path: "archvalkoyev-creation" or "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" };
 
     public void Dispose() => harmony.UnpatchAll(harmony.Id);
 }
