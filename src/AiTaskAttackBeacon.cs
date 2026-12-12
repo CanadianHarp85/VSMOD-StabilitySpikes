@@ -53,7 +53,7 @@ namespace StabilitySpikes
             if (best == null) { ResetCooldown(); return false; }
 
             targetVec = best;
-            targetPos = new BlockPos((int)Math.Floor(best.X), (int)Math.Floor(best.Y), (int)Math.Floor(best.Z), 0);
+            targetPos = new BlockPos(0).SetAndCorrectDimension(best);
             return true;
         }
 

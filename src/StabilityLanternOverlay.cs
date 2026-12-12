@@ -70,7 +70,8 @@ namespace StabilitySpikes
             {
                 foreach (var p in placedLanterns)
                 {
-                    double d = p.DistanceSqTo(ent.Pos.X, ent.Pos.Y, ent.Pos.Z);
+                    if (p.dimension != ent.Pos.Dimension) continue;
+                    double d = p.DistanceSqTo(ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z);
                     if (d <= bestDist) { bestDist = d; best = p; }
                 }
             }
@@ -131,7 +132,7 @@ namespace StabilitySpikes
                         if (above != null && above.Id != 0 && above.CollisionBoxes != null && above.CollisionBoxes.Length > 0) continue;
 
                         floor[dx + r, dz + r] = new BlockPos(x, y, z, center.dimension);
-                        stable[dx + r, dz + r] = getStability(x + 0.5, y + 1.5, z + 0.5) >= 1f;
+                        stable[dx + r, dz + r] = getStability(x + 0.5, floor[dx + r, dz + r].InternalY + 1.5, z + 0.5) >= 1f;
                         break;
                     }
                 }
