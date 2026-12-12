@@ -1,0 +1,14 @@
+[
+  {
+    "file": "game:blocktypes/devastation/soil.json",
+    "op": "replace",
+    "path": "/requiredMiningTier",
+    "value": 0
+  },
+  {
+    "file": "game:blocktypes/devastation/soil.json",
+    "op": "replace",
+    "path": "/drops",
+    "value": [{ "type": "block", "code": "game:devastatedsoil-{coverage}", "quantity": { "avg": 1 } }]
+  }
+]
