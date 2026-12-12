@@ -41,8 +41,8 @@ namespace StabilitySpikes
         public Vec3d[] BeaconCenters => beaconCenters;
         /// <summary>Centres of placed unstable beacons, instability spikes and lanterns.</summary>
         public Vec3d[] UnstableCenters => unstableCenters;
-        Dictionary<long, SpikeTier> protectedChunks = new Dictionary<long, SpikeTier>();
-        Dictionary<long, SpikeTier> destabilizedChunks = new Dictionary<long, SpikeTier>();
+        Dictionary<(int Dimension, long X, long Z), SpikeTier> protectedChunks = new Dictionary<(int Dimension, long X, long Z), SpikeTier>();
+        Dictionary<(int Dimension, long X, long Z), SpikeTier> destabilizedChunks = new Dictionary<(int Dimension, long X, long Z), SpikeTier>();
 
         public override void Start(ICoreAPI api)
         {
@@ -125,16 +125,16 @@ namespace StabilitySpikes
         {
             var centers = new List<Vec3d>();
             var ucenters = new List<Vec3d>();
-            var chunks = new Dictionary<long, SpikeTier>();
-            var uchunks = new Dictionary<long, SpikeTier>();
+            var chunks = new Dictionary<(int Dimension, long X, long Z), SpikeTier>();
+            var uchunks = new Dictionary<(int Dimension, long X, long Z), SpikeTier>();
             foreach (var kv in beacons)
             {
                 var p = kv.Key;
                 var (tier, unstable) = kv.Value;
-                (unstable ? ucenters : centers).Add(new Vec3d(p.X + 0.5, p.Y + 0.5, p.Z + 0.5));
+                (unstable ? ucenters : centers).Add(new Vec3d(p.X + 0.5, p.InternalY + 0.5, p.Z + 0.5));
                 if (tier == SpikeTier.Beacon) continue;
                 var target = unstable ? uchunks : chunks;
-                long key = ChunkKey(p.X, p.Z);
+                var key = ChunkKey(p.dimension, p.X, p.Z);
                 if (!target.TryGetValue(key, out var cur) || tier > cur) target[key] = tier;
             }
             beaconCenters = centers.ToArray();
@@ -143,11 +143,8 @@ namespace StabilitySpikes
             destabilizedChunks = uchunks;
         }
 
-        static long ChunkKey(double x, double z)
-        {
-            long cx = (long)Math.Floor(x / ChunkSize), cz = (long)Math.Floor(z / ChunkSize);
-            return (cx << 32) ^ (cz & 0xffffffffL);
-        }
+        static (int Dimension, long X, long Z) ChunkKey(int dimension, double x, double z) =>
+            (dimension, (long)Math.Floor(x / ChunkSize), (long)Math.Floor(z / ChunkSize));
 
         bool IsNearBeacon(double x, double y, double z) => IsNear(beaconCenters, x, y, z);
         bool IsNearUnstableBeacon(double x, double y, double z) => IsNear(unstableCenters, x, y, z);
@@ -168,10 +165,12 @@ namespace StabilitySpikes
         /// <summary>Highest instability spike tier affecting this position, or Beacon if none.</summary>
         SpikeTier InstabilityAt(double x, double y, double z) => IsNear(heldUnstable, x, y, z) ? SpikeTier.Empowered : TierAt(destabilizedChunks, x, y, z);
 
-        SpikeTier TierAt(Dictionary<long, SpikeTier> chunks, double x, double y, double z)
+        SpikeTier TierAt(Dictionary<(int Dimension, long X, long Z), SpikeTier> chunks, double x, double y, double z)
         {
             if (chunks.Count == 0) return SpikeTier.Beacon;
-            if (!chunks.TryGetValue(ChunkKey(x, z), out var tier)) return SpikeTier.Beacon;
+            int dimension = (int)Math.Floor(y / BlockPos.DimensionBoundary);
+            if (!chunks.TryGetValue(ChunkKey(dimension, x, z), out var tier)) return SpikeTier.Beacon;
+            y -= (double)dimension * BlockPos.DimensionBoundary;
             if (tier == SpikeTier.Empowered && y > Config.EmpoweredMinY) return SpikeTier.Empowered;
             if (y > Config.SpikeMinY) return SpikeTier.Spike; // an empowered spike also covers everything a plain one does
             return SpikeTier.Beacon;
@@ -315,8 +314,8 @@ namespace StabilitySpikes
                 var ent = plr.Entity;
                 if (ent == null || plr.ConnectionState != EnumClientState.Playing) continue;
                 double change = 0;
-                if (IsNearBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z) || IsNear(heldStable, ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z)) change += Config.PlayerRecoveryPerSecond * dt;
-                if (IsNearUnstableBeacon(ent.Pos.X, ent.Pos.Y, ent.Pos.Z) || IsNear(heldUnstable, ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z)) change -= Config.PlayerDrainPerSecond * dt;
+                if (IsNearBeacon(ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z) || IsNear(heldStable, ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z)) change += Config.PlayerRecoveryPerSecond * dt;
+                if (IsNearUnstableBeacon(ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z) || IsNear(heldUnstable, ent.Pos.X, ent.Pos.InternalY, ent.Pos.Z)) change -= Config.PlayerDrainPerSecond * dt;
                 if (ent.OnGround)
                 {
                     var feet = new BlockPos((int)Math.Floor(ent.Pos.X), (int)Math.Floor(ent.Pos.Y - .05),
