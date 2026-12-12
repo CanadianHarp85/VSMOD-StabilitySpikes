@@ -13,6 +13,7 @@ namespace StabilitySpikes
         public SpikeTier Tier;
         public bool Unstable;
         bool showsOverlay;
+        int nextRecoveryColumn;
 
         public override void Initialize(ICoreAPI api)
         {
@@ -29,21 +30,29 @@ namespace StabilitySpikes
 
         private void RestoreSoil()
         {
+            if (modSys?.Config is not { } config || Tier != SpikeTier.Empowered || Unstable) return;
             var world = Api.World;
             var blocks = world.BlockAccessor;
+            if (blocks.GetBlockEntity(Pos) != this) return;
             var pos = Pos.Copy();
-            int startX = Pos.X & ~31;
-            int startZ = Pos.Z & ~31;
-            int minimumY = System.Math.Max(modSys.Config.EmpoweredMinY + 1, Pos.Y - 8);
+            const int chunkSize = GlobalConstants.ChunkSize;
+            int startX = Pos.X / chunkSize * chunkSize;
+            int startZ = Pos.Z / chunkSize * chunkSize;
             int maximumY = System.Math.Min(blocks.MapSizeY - 1, Pos.Y + 8);
-            for (int attempt = 0; attempt < 16; attempt++)
+            if (config.EmpoweredMinY >= maximumY) return;
+            int minimumY = System.Math.Max(0, System.Math.Max(config.EmpoweredMinY + 1, Pos.Y - 8));
+            int spikeColumn = Pos.X - startX + (Pos.Z - startZ) * chunkSize;
+            for (int attempt = 0; attempt < 32; attempt++)
             {
-                pos.X = startX + world.Rand.Next(32);
-                pos.Z = startZ + world.Rand.Next(32);
+                int column = (spikeColumn + nextRecoveryColumn) % (chunkSize * chunkSize);
+                nextRecoveryColumn = (nextRecoveryColumn + 1) % (chunkSize * chunkSize);
+                pos.X = startX + column % chunkSize;
+                pos.Z = startZ + column / chunkSize;
                 for (int y = maximumY; y >= minimumY; y--)
                 {
                     pos.Y = y;
-                    if (!IsRecoverableSoil(blocks.GetBlock(pos).Code)) continue;
+                    if (!blocks.IsValidPos(pos) || blocks.GetChunkAtBlockPos(pos) == null ||
+                        !IsRecoverableSoil(blocks.GetBlock(pos, BlockLayersAccess.Solid).Code)) continue;
 
                     string fertility = world.Rand.Next(50) == 0 ? "high" : "medium";
                     var replacement = world.GetBlock(new AssetLocation("game", $"soil-{fertility}-none"));
