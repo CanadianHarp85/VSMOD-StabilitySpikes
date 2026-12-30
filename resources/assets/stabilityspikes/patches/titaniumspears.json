@@ -1,0 +1,64 @@
+[
+  {
+    "op": "add",
+    "path": "/-",
+    "file": "stabilityspikes:recipes/grid/spikespear.json",
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "hephtech"
+      }
+    ],
+    "value": {
+      "ingredientPattern": "H,S",
+      "width": 1,
+      "height": 2,
+      "ingredients": {
+        "H": {
+          "type": "item",
+          "code": "game:spearhead-titanium"
+        },
+        "S": {
+          "type": "block",
+          "code": "stabilityspikes:stabilityspike-empowered"
+        }
+      },
+      "output": {
+        "type": "item",
+        "code": "stabilityspikes:spikespear-titanstable",
+        "stacksize": 1
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/-",
+    "file": "stabilityspikes:recipes/grid/spikespear.json",
+    "side": "Server",
+    "dependsOn": [
+      {
+        "modid": "hephtech"
+      }
+    ],
+    "value": {
+      "ingredientPattern": "H,S",
+      "width": 1,
+      "height": 2,
+      "ingredients": {
+        "H": {
+          "type": "item",
+          "code": "game:spearhead-titanium"
+        },
+        "S": {
+          "type": "block",
+          "code": "stabilityspikes:instabilityspike-empowered"
+        }
+      },
+      "output": {
+        "type": "item",
+        "code": "stabilityspikes:spikespear-titanunstable",
+        "stacksize": 1
+      }
+    }
+  }
+]

@@ -49,6 +49,7 @@ namespace StabilitySpikes
             this.api = api;
             api.RegisterBlockClass("StabilitySpikesMounted", typeof(BlockMountedSpike));
             api.RegisterBlockEntityClass("StabilityBeacon", typeof(BlockEntityStabilityBeacon));
+            AiTaskRegistry.Register<AiTaskAttackBeacon>(AiTaskAttackBeacon.TaskId);
 
             try
             {

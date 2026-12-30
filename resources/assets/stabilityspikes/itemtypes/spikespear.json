@@ -6,7 +6,9 @@
       "code": "polarity",
       "states": [
         "stable",
-        "unstable"
+        "unstable",
+        "titanstable",
+        "titanunstable"
       ]
     }
   ],
@@ -31,6 +33,34 @@
       },
       "crystal": {
         "base": "stabilityspikes:block/rustcrystal-quartz"
+      }
+    },
+    "*-titanstable": {
+      "pole": {
+        "base": "stabilityspikes:block/pole"
+      },
+      "joint": {
+        "base": "stabilityspikes:block/joint-gold"
+      },
+      "crystal": {
+        "base": "stabilityspikes:block/crystal-quartz"
+      },
+      "steel": {
+        "base": "game:block/metal/ingot/titanium"
+      }
+    },
+    "*-titanunstable": {
+      "pole": {
+        "base": "stabilityspikes:block/rustpole"
+      },
+      "joint": {
+        "base": "stabilityspikes:block/rustjoint-gold"
+      },
+      "crystal": {
+        "base": "stabilityspikes:block/rustcrystal-quartz"
+      },
+      "steel": {
+        "base": "game:block/metal/ingot/titanium"
       }
     }
   },
@@ -58,10 +88,19 @@
   "heldRightReadyAnimation": "spearidle",
   "heldTpHitAnimation": "spearhit",
   "attackRange": 3.5,
-  "attackpower": 4.4,
-  "durability": 700,
+  "attackpowerByType": {
+    "*-titan*": 4.84,
+    "*": 4.4
+  },
+  "durabilityByType": {
+    "*-titan*": 875,
+    "*": 700
+  },
   "attributes": {
-    "damage": 7,
+    "damageByType": {
+      "*-titan*": 7.7,
+      "*": 7
+    },
     "damageTier": 2,
     "spearEntityCode": "stabilityspikes:spikespear-projectile-{polarity}",
     "heldItemPitchFollow": 1,

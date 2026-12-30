@@ -8,7 +8,7 @@ New-Item -ItemType Directory pkg, dist -Force | Out-Null
 Copy-Item -Recurse resources/* pkg/
 Copy-Item "out/StabilitySpikes.$version.dll" pkg/
 Copy-Item LICENSE pkg/LICENSE.txt
-$zip = "dist/StabilitySpikes_m$($version)_VS1.22.7.zip"
+$zip = "dist/StabilitySpikes_m$($version)_VS1.22.8.zip"
 Remove-Item $zip -ErrorAction SilentlyContinue
 Compress-Archive -Path pkg/* -DestinationPath $zip
 Write-Host "Built $zip"

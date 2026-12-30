@@ -14,7 +14,9 @@
       "code": "polarity",
       "states": [
         "stable",
-        "unstable"
+        "unstable",
+        "titanstable",
+        "titanunstable"
       ]
     }
   ],
@@ -48,6 +50,34 @@
         },
         "crystal": {
           "base": "stabilityspikes:block/rustcrystal-quartz"
+        }
+      },
+      "*-titanstable": {
+        "pole": {
+          "base": "stabilityspikes:block/pole"
+        },
+        "joint": {
+          "base": "stabilityspikes:block/joint-gold"
+        },
+        "crystal": {
+          "base": "stabilityspikes:block/crystal-quartz"
+        },
+        "steel": {
+          "base": "game:block/metal/ingot/titanium"
+        }
+      },
+      "*-titanunstable": {
+        "pole": {
+          "base": "stabilityspikes:block/rustpole"
+        },
+        "joint": {
+          "base": "stabilityspikes:block/rustjoint-gold"
+        },
+        "crystal": {
+          "base": "stabilityspikes:block/rustcrystal-quartz"
+        },
+        "steel": {
+          "base": "game:block/metal/ingot/titanium"
         }
       }
     },

@@ -40,8 +40,8 @@ internal sealed class SpikeSpearCombat : System.IDisposable
     internal static SpearPolarity Polarity(ItemSlot slot) => Polarity(slot?.Itemstack);
     private static SpearPolarity Polarity(ItemStack stack) => stack?.Collectible?.Code switch
     {
-        { Domain: "stabilityspikes", Path: "spikespear-stable" } => SpearPolarity.Stable,
-        { Domain: "stabilityspikes", Path: "spikespear-unstable" } => SpearPolarity.Unstable,
+        { Domain: "stabilityspikes", Path: "spikespear-stable" or "spikespear-titanstable" } => SpearPolarity.Stable,
+        { Domain: "stabilityspikes", Path: "spikespear-unstable" or "spikespear-titanunstable" } => SpearPolarity.Unstable,
         _ => SpearPolarity.None
     };
 
