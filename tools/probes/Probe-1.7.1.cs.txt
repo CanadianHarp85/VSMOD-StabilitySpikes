@@ -140,6 +140,7 @@ public class HTProbe : ModSystem
             Hand.Itemstack = st; var before = api.World.LoadedEntitiesSafe().Select(e => e.EntityId).ToHashSet();
             ((Item)col).OnHeldInteractStop(1, Hand, pl.Entity, null, null);
             foreach (var e in api.World.LoadedEntitiesSafe().Where(e => !before.Contains(e.EntityId))) Log("THROWN {0} damage={1}", e.Code, (e as IProjectile)?.Damage);
+            var pr = api.World.LoadedEntitiesSafe().FirstOrDefault(e => e.Code.Path == "spikespear-projectile-" + c);
             foreach (var target in new[] { "game:drifter-normal", "standresolute:valkoyev" })
             {
                 var et = api.World.GetEntityType(A(target)); if (et == null) { Log("NOTARGET {0}", target); continue; }
@@ -147,7 +148,11 @@ public class HTProbe : ModSystem
                 Hand.Itemstack = St("stabilityspikes:spikespear-" + c);
                 float H() => en.WatchedAttributes.GetTreeAttribute("health")?.GetFloat("currenthealth") ?? -1; float h0 = H();
                 en.ReceiveDamage(new DamageSource { Source = EnumDamageSource.Player, SourceEntity = pl.Entity, Type = EnumDamageType.PiercingAttack }, 1);
-                Log("HIT {0} on {1}: 1 damage became {2}", c, target, h0 - H()); en.Die(EnumDespawnReason.Removed);
+                Log("HIT {0} on {1}: 1 damage became {2}", c, target, h0 - H()); 
+                Hand.Itemstack = null; var e2 = api.World.ClassRegistry.CreateEntity(et); e2.Pos.SetPos(home.AddCopy(6, 0, 4)); api.World.SpawnEntity(e2);
+                float H2() => e2.WatchedAttributes.GetTreeAttribute("health")?.GetFloat("currenthealth") ?? -1; float h2 = H2();
+                e2.ReceiveDamage(new DamageSource { Source = EnumDamageSource.Player, SourceEntity = pr, CauseEntity = pl.Entity, Type = EnumDamageType.PiercingAttack }, 1);
+                Log("THROWHIT {0} on {1}: 1 damage became {2}", c, target, h2 - H2()); e2.Die(EnumDespawnReason.Removed); en.Die(EnumDespawnReason.Removed);
             }
         }
         Quit();

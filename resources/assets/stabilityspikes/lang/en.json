@@ -50,7 +50,7 @@
   "block-taintedsoil-*": "Tainted Soil",
   "info-soil-recovery": "Slowly restores degraded soil in this chunk.",
   "item-spikespear-titanstable": "Titanium Stability Spear",
-  "itemdesc-spikespear-titanstable": "While held, carries the effects of an empowered Stability Spike. Thrusts and throws deal triple damage to rust creatures.",
+  "itemdesc-spikespear-titanstable": "While held, carries the effects of an empowered Stability Spike. Thrusts and throws deal double damage to rust creatures.",
   "item-spikespear-titanunstable": "Titanium Instability Spear",
-  "itemdesc-spikespear-titanunstable": "While held, carries the effects of an empowered Instability Spike. Thrusts and throws deal triple damage to Valkoyev, Archvalkoyev, and Tungster."
+  "itemdesc-spikespear-titanunstable": "While held, carries the effects of an empowered Instability Spike. Thrusts and throws deal double damage to Valkoyev, Archvalkoyev, and Tungster."
 }

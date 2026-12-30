@@ -93,6 +93,6 @@ This mod was built with the help of Claude.
 
 ## Spike spears
 
-Craft either spear by placing a steel spearhead above its matching empowered spike in the crafting grid. The held spear projects a moving aura using the configured beacon radius (six blocks by default). It retains steel spear damage against ordinary targets. Thrusts and throws deal triple damage to rust creatures with the Stability Spear, or to Valkoyev, Archvalkoyev, and Tungster with the Instability Spear.
+Craft either spear by placing a steel spearhead above its matching empowered spike in the crafting grid. The held spear projects a moving aura using the configured beacon radius (six blocks by default). It deals 5.4 damage per thrust and 8 per throw, one point more than a steel spear. Thrusts and throws deal triple damage to rust creatures with the Stability Spear, or to Valkoyev, Archvalkoyev, and Tungster with the Instability Spear.
 
-With Hephaestus Technique 0.6.0 or newer, a titanium spearhead in place of the steel one makes the Titanium Stability Spear or Titanium Instability Spear. They have the same aura and triple damage, with 10% more base damage (7.7 thrown, 4.84 thrust) and 25% more durability (875).
+With Hephaestus Technique 0.6.0 or newer, a titanium spearhead in place of the steel one makes the Titanium Stability Spear or Titanium Instability Spear. They have the same aura, deal 10.8 damage per thrust and 16 per throw, and last 25% longer (875). Against the creatures each one opposes they deal double damage instead of triple.

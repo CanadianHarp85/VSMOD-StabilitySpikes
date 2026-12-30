@@ -89,8 +89,8 @@
   "heldTpHitAnimation": "spearhit",
   "attackRange": 3.5,
   "attackpowerByType": {
-    "*-titan*": 4.84,
-    "*": 4.4
+    "*-titan*": 10.8,
+    "*": 5.4
   },
   "durabilityByType": {
     "*-titan*": 875,
@@ -98,8 +98,8 @@
   },
   "attributes": {
     "damageByType": {
-      "*-titan*": 7.7,
-      "*": 7
+      "*-titan*": 16,
+      "*": 8
     },
     "damageTier": 2,
     "spearEntityCode": "stabilityspikes:spikespear-projectile-{polarity}",

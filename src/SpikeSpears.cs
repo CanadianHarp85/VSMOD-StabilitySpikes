@@ -51,14 +51,15 @@ internal sealed class SpikeSpearCombat : System.IDisposable
             __0?.Type is not (EnumDamageType.BluntAttack or EnumDamageType.PiercingAttack or EnumDamageType.SlashingAttack))
             return;
 
-        var polarity = __0.SourceEntity switch
+        ItemStack spear = __0.SourceEntity switch
         {
-            IProjectile projectile => Polarity(projectile.ProjectileStack),
-            EntityPlayer source => Polarity(source.Player?.InventoryManager?.ActiveHotbarSlot),
+            IProjectile projectile => projectile.ProjectileStack,
+            EntityPlayer source => source.Player?.InventoryManager?.ActiveHotbarSlot?.Itemstack,
             _ when __0.GetCauseEntity() is EntityPlayer attacker && __0.Source == EnumDamageSource.Player
-                => Polarity(attacker.Player?.InventoryManager?.ActiveHotbarSlot),
-            _ => SpearPolarity.None
+                => attacker.Player?.InventoryManager?.ActiveHotbarSlot?.Itemstack,
+            _ => null
         };
+        var polarity = Polarity(spear);
         bool opposite = polarity switch
         {
             SpearPolarity.Stable => __instance.Properties.Tags.Overlaps(rustCreatures) ||
@@ -67,7 +68,8 @@ internal sealed class SpikeSpearCombat : System.IDisposable
             _ => false
         };
 
-        if (opposite) __1 *= 3;
+        // Titanium spears hit much harder to begin with, so they double rather than triple.
+        if (opposite) __1 *= spear.Collectible.Code.Path.StartsWith("spikespear-titan", System.StringComparison.Ordinal) ? 2 : 3;
     }
 
     internal static bool IsResoluteTarget(AssetLocation code) => code is
