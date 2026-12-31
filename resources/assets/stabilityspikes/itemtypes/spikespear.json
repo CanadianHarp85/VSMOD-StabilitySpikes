@@ -87,6 +87,7 @@
   "heldTpIdleAnimation": "spearidle",
   "heldRightReadyAnimation": "spearidle",
   "heldTpHitAnimation": "spearhit",
+  "damageType": "PiercingAttack",
   "attackRange": 3.5,
   "attackpowerByType": {
     "*-titan*": 10.8,

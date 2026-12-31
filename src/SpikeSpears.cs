@@ -48,7 +48,7 @@ internal sealed class SpikeSpearCombat : System.IDisposable
     private static void BeforeDamage(Entity __instance, DamageSource __0, ref float __1)
     {
         if (__instance.World.Side != EnumAppSide.Server ||
-            __0?.Type is not (EnumDamageType.BluntAttack or EnumDamageType.PiercingAttack or EnumDamageType.SlashingAttack))
+            __0?.Type is not (EnumDamageType.BluntAttack or EnumDamageType.PiercingAttack or EnumDamageType.SlashingAttack or EnumDamageType.Tearing))
             return;
 
         ItemStack spear = __0.SourceEntity switch

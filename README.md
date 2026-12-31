@@ -1,6 +1,6 @@
 # Stability Spikes Mod
 
-A Vintage Story 1.22.x mod. Brew luminescent grease, fire glowing bricks, and build
+A Vintage Story 1.23.0-rc.1 mod. Brew luminescent grease, fire glowing bricks, and build
 Stable Beacons and Stability Spikes to hold back temporal instability.
 
 ![preview](preview.png)
@@ -73,7 +73,7 @@ Every version's mod zip is in [`releases/`](releases/), and each version has a m
 
 ## Building
 
-Requires the .NET 10 SDK and a Vintage Story 1.22 install.
+Requires the .NET 10 SDK and a Vintage Story 1.23 install.
 
 ```powershell
 ./build.ps1
